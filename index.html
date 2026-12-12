@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICeQiu 99 · Mensajería Instantánea Privada E2EE (v6.17)</title>
-  <meta name="description" content="ICeQiu 99: mensajería instantánea efímera con cifrado de extremo a extremo en memoria, cero historial en servidores y espíritu clásico de los 90." />
+  <title>Apoyar a ICeQiu 99 · Mensajería Instantánea Privada E2EE</title>
+  <meta name="description" content="Apoyá a ICeQiu 99 para sostener su base gratuita de mensajería privada con cifrado extremo a extremo en memoria RAM." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23059669'/><circle cx='16' cy='16' r='5' fill='%23fde047'/></svg>" />
   <style>
     :root {
@@ -17,23 +17,11 @@
       --accent-2: #10b981;
       --accent-soft: #d1fae5;
       --accent-border: rgba(5, 150, 105, 0.25);
+      --gold: #d97706;
+      --gold-2: #f59e0b;
       --border: #e2e8f0;
       --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
       --radius: 16px;
-    }
-
-    body.dark {
-      --bg: #0b1120;
-      --surface: #1e293b;
-      --surface-soft: #0f172a;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #059669;
-      --accent-2: #34d399;
-      --accent-soft: rgba(16, 185, 129, 0.16);
-      --accent-border: rgba(52, 211, 153, 0.3);
-      --border: rgba(255, 255, 255, 0.1);
-      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,12 +31,11 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    /* Navbar */
     .navbar {
       position: sticky; top: 0; z-index: 50;
       background: linear-gradient(135deg, #047857, #10b981);
@@ -56,45 +43,49 @@
       box-shadow: 0 4px 20px rgba(5, 150, 105, 0.28);
     }
     .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; min-height: 64px; flex-wrap: wrap;
-      padding: 8px 20px; max-width: 1140px; margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      padding: 8px 20px;
+      max-width: 1140px;
+      margin: 0 auto;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
-    .brand-badge {
-      background: rgba(0, 0, 0, 0.24); border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; font-weight: 700;
-    }
-    .nav-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; font-weight: 600; }
-    .nav-links a:hover { text-decoration: underline; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .lang-box {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      border-radius: 10px;
-      padding: 4px 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #ffffff;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-
-    .lang-select {
-      background: transparent;
-      color: #ffffff;
-      border: none;
+    .brand-badge {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.75rem;
       font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      outline: none;
     }
-
-    .lang-select option {
-      background: #0f172a;
-      color: #ffffff;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-links a { white-space: nowrap; padding: 4px 2px; }
+    .nav-links a:hover { text-decoration: underline; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .btn {
@@ -105,39 +96,38 @@
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #ffffff; box-shadow: 0 6px 18px rgba(5, 150, 105, 0.3); }
-    .btn-white { background: #ffffff; color: #065f46; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #ffffff; box-shadow: 0 6px 18px rgba(217, 119, 6, 0.32); }
+    .btn-white { background: #ffffff; color: #065f46; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14); padding: 7px 14px; font-size: 0.86rem; white-space: nowrap; }
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border); }
-    .btn-ghost-light { background: rgba(255, 255, 255, 0.16); color: #ffffff; border-color: rgba(255, 255, 255, 0.32); padding: 6px 12px; font-size: 0.85rem; }
+    .btn-ghost-light { background: rgba(255, 255, 255, 0.16); color: #ffffff; border-color: rgba(255, 255, 255, 0.32); padding: 6px 12px; font-size: 0.85rem; white-space: nowrap; }
 
-    /* Hero */
     .hero {
-      padding: 56px 0 48px;
+      padding: 52px 0 44px;
       background:
         radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.14), transparent 42%),
         radial-gradient(circle at 88% 82%, rgba(5, 150, 105, 0.12), transparent 42%);
     }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
     .pill-tag {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--accent-soft); color: var(--accent);
       border: 1px solid var(--accent-border); padding: 5px 12px;
-      border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 16px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
     }
-    .hero h1 { font-size: clamp(2rem, 4vw, 2.95rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px; }
     .hero h1 span { color: var(--accent); }
-    .hero p.lead { font-size: 1.1rem; color: var(--muted); margin-bottom: 24px; max-width: 58ch; }
-    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
-    .trust-strip { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+    .hero p.lead { font-size: 1.06rem; color: var(--muted); margin-bottom: 22px; max-width: 58ch; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .trust-strip { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.84rem; color: var(--muted); font-weight: 600; }
     .trust-strip span { display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px; }
-    .hero-phone-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 12px; box-shadow: var(--shadow); max-width: 370px; margin: 0 auto; }
+    .hero-phone-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 12px; box-shadow: var(--shadow); max-width: 370px; width: 100%; margin: 0 auto; }
     .hero-phone-card img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--border); }
     .hero-phone-caption { margin-top: 10px; text-align: center; font-size: 0.84rem; color: var(--muted); font-weight: 600; }
 
-    /* Sections */
-    section { padding: 60px 0; }
-    .section-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
-    .section-head h2 { font-size: clamp(1.65rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
-    .section-head p { color: var(--muted); font-size: 1.02rem; }
+    section { padding: 56px 0; }
+    .section-head { text-align: center; max-width: 740px; margin: 0 auto 34px; }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); font-size: 1rem; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
@@ -148,7 +138,6 @@
     .tech-note { margin-top: auto; padding: 8px 10px; border-radius: 10px; background: var(--surface-soft); border-left: 3px solid var(--accent); font-size: 0.82rem; color: var(--muted); }
     .tech-note strong { color: var(--text); }
 
-    /* Gallery */
     .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .shot-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; }
     .shot-img-wrap { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: zoom-in; aspect-ratio: 9 / 15; display: flex; align-items: center; justify-content: center; }
@@ -158,38 +147,83 @@
     .shot-card h3 { font-size: 1.04rem; font-weight: 700; }
     .shot-card p { font-size: 0.9rem; color: var(--muted); }
 
-    .tech-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); }
+    .support-spotlight {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(245, 158, 11, 0.12));
+      border: 1.5px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .tech-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 26px; box-shadow: var(--shadow); }
     .step-num { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; }
 
-    /* FAQ */
     .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     details.faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
     details.faq-item summary { font-weight: 700; font-size: 1rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     details.faq-item summary::-webkit-details-marker { display: none; }
     details.faq-item p { margin-top: 10px; color: var(--muted); font-size: 0.94rem; }
 
-    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 32px 0; margin-top: 30px; font-size: 0.9rem; color: var(--muted); }
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 30px 0; margin-top: 24px; font-size: 0.9rem; color: var(--muted); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
 
-    /* Lightbox */
     .lightbox { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
     .lightbox.open { display: flex; }
     .lightbox-inner { background: var(--surface); border-radius: 18px; padding: 14px; max-width: 440px; width: 100%; text-align: center; }
     .lightbox-inner img { width: 100%; max-height: 76vh; object-fit: contain; border-radius: 12px; }
     .lightbox-caption { margin: 10px 0; font-size: 0.92rem; font-weight: 600; }
 
-    @media (max-width: 920px) {
+    @media (max-width: 980px) {
+      .nav-inner { flex-direction: column; justify-content: center; text-align: center; gap: 10px; }
+      .nav-links { justify-content: center; gap: 10px 14px; }
+      .nav-actions { justify-content: center; }
       .hero-grid, .grid-3, .gallery-grid, .grid-2 { grid-template-columns: 1fr; }
-      .hero { padding-top: 34px; }
     }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 14px; }
+      section { padding: 40px 0; }
+      .hero { padding: 32px 0 28px; }
+      .btn { width: 100%; }
+      .nav-actions .btn { width: auto; }
+      .support-spotlight { padding: 20px; }
+    }
+  
+    .pill-tag.gold {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .compare-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .compare-panel.pro-highlight {
+      border: 2px solid var(--gold-2);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), var(--surface) 38%);
+    }
+    .price-tag { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.94rem; color: var(--muted); }
+
   </style>
 </head>
 <body>
 
-  <!-- NAVBAR -->
+  <!-- CABECERA DEDICADA A APOYAR A ICEQIU -->
   <header class="navbar">
     <div class="nav-inner">
-      <a href="#" class="brand">
+      <a href="./index.html" class="brand">
         <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
           <g transform="translate(16,16)">
             <ellipse cx="0" cy="-10" rx="3.1" ry="5.2" fill="#22c55e" transform="rotate(0)" />
@@ -208,28 +242,17 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#como-funciona" data-i18n="nav_how">¿Cómo funciona?</a>
-        <a href="#capturas" data-i18n="nav_shots">Recorrido visual</a>
-        <a href="#funciones" data-i18n="nav_features">Funciones</a>
-        <a href="#apk-android" data-i18n="nav_android">App Android</a>
-        <a href="#faq" data-i18n="nav_faq">Preguntas</a>
+        <a href="#como-funciona">¿Cómo funciona?</a>
+        <a href="#funciones">Características</a>
+        <a href="#capturas">Capturas</a>
+        <a href="#planes">Planes</a>
+        <a href="#apoyar">Apoyar a ICeQiu</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="nav-actions">
-        <label class="lang-box" for="web-lang-select" title="Traducir página web">
-          <span>🌐</span>
-          <select id="web-lang-select" class="lang-select" aria-label="Seleccionar idioma de la web">
-            <option value="es">ES</option>
-            <option value="en">EN</option>
-            <option value="pt">PT</option>
-            <option value="it">IT</option>
-            <option value="fr">FR</option>
-            <option value="de">DE</option>
-          </select>
-        </label>
-        <button id="theme-toggle" class="btn btn-ghost-light" type="button" title="Alternar modo claro / oscuro" data-i18n="btn_theme">🌓 Tema</button>
-        <a href="https://ko-fi.com/iceqiu99" target="_blank" rel="noopener" class="btn btn-ghost-light" data-i18n="btn_donate">☕ Apoyar a ICeQiu</a>
-        <a href="#empezar" class="btn btn-white" data-i18n="btn_open_app">Abrir App</a>
+        <a href="https://ko-fi.com/iceqiu99" target="_blank" rel="noopener" class="btn btn-ghost-light">☕ Apoyar a ICeQiu</a>
+        <a href="#empezar" class="btn btn-white">Abrir App</a>
       </div>
     </div>
   </header>
@@ -238,312 +261,306 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="pill-tag" data-i18n="hero_pill">🔒 Cero historial en servidores · Nuevo tema ICQ Moderno</div>
-        <h1 data-i18n-html="hero_h1">Chateá sin dejar rastro, con la mística de los <span>90</span> y seguridad de hoy.</h1>
-        <p class="lead" data-i18n-html="hero_lead">
-          <strong>ICeQiu 99</strong> es un mensajero instantáneo donde tus conversaciones viven únicamente en la memoria temporal de tu dispositivo. Sin pedir tu teléfono, sin correo electrónico y sin bases de datos con tus chats.
+        <div class="pill-tag">🆓 Base gratuita · Cero historial en servidores</div>
+        <h1>Chateá sin dejar rastro, con la mística de los <span>90</span> y seguridad de hoy.</h1>
+        <p class="lead">
+          <strong>ICeQiu 99</strong> es un mensajero instantáneo <strong>gratuito</strong> donde tus conversaciones viven únicamente en la memoria temporal de tu dispositivo. Sin pedir tu teléfono, sin correo electrónico y sin bases de datos con tus chats.
         </p>
 
         <div class="hero-cta">
-          <a href="#empezar" class="btn btn-primary" data-i18n="cta_start">🚀 Empezar a chatear ahora</a>
-          <a href="#apk-android" class="btn btn-outline" data-i18n="cta_apk">📲 Descargar para Android</a>
-          <a href="#capturas" class="btn btn-outline" data-i18n="cta_shots">👀 Ver capturas reales</a>
+          <a href="#empezar" class="btn btn-primary">🚀 Empezar gratis ahora</a>
+          <a href="#funciones" class="btn btn-outline">✨ Ver características</a>
+          <a href="https://ko-fi.com/iceqiu99" target="_blank" rel="noopener" class="btn btn-gold">☕ Apoyar a ICeQiu</a>
         </div>
 
         <div class="trust-strip">
-          <span data-i18n="badge_uin">🆔 Identidad por UIN numérico</span>
-          <span data-i18n="badge_burn">⏱️ Mensajes auto-destructivos</span>
-          <span data-i18n="badge_lang">🌐 6 idiomas + traductor en chat</span>
-          <span data-i18n="badge_plat">📱 Web y App Android</span>
+          <span>🆓 Base gratuita</span>
+          <span>🆔 Identidad por UIN numérico</span>
+          <span>⏱️ Auto-borrado y 1x</span>
+          <span>📱 Web y App Android</span>
         </div>
       </div>
 
       <div class="hero-phone-card">
-        <img src="./assets/icq6.png" alt="Interfaz principal de ICeQiu 99 v6.17 con tema ICQ Moderno Limpio" />
-        <div class="hero-phone-caption" data-i18n-html="hero_cap">
-          Vista real de <strong>ICeQiu 99 v6.17</strong> con el nuevo tema <em>ICQ Moderno (Limpio)</em>.
+        <img src="./assets/icq6.png" alt="Interfaz de ICeQiu 99 v6.17" />
+        <div class="hero-phone-caption">
+          Vista real de <strong>ICeQiu 99 v6.17</strong> en PC y celular.
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ¿CÓMO FUNCIONA? -->
-  <section id="como-funciona">
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona" style="background: var(--surface-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div class="container">
       <div class="section-head">
-        <h2 data-i18n="how_h2">Simple para cualquier persona. Seguro desde el diseño.</h2>
-        <p data-i18n="how_p">Pensado para que puedas usarlo en segundos sin conocimientos técnicos, pero respaldado por cifrado moderno extremo a extremo.</p>
+        <h2>Simple para cualquier persona. Seguro desde el diseño.</h2>
+        <p>ICeQiu 99 es gratis para usar en el día a día, sin registro con datos personales y respaldado por cifrado moderno extremo a extremo.</p>
       </div>
 
       <div class="grid-3">
         <div class="card">
           <div class="step-num">1</div>
-          <h3 data-i18n="s1_h3">Entrás sin dar tus datos</h3>
-          <p data-i18n-html="s1_p">
-            No te pedimos número de celular, mail ni registro en la nube. Al abrir la app se crea tu propio número <strong>UIN</strong> (como en el ICQ original) directamente en tu dispositivo.
-          </p>
-          <div class="tech-note" data-i18n-html="s1_note">
-            <strong>Seguridad:</strong> Llaves criptográficas generadas localmente en tu dispositivo; tu identidad nunca se crea en un servidor.
-          </div>
+          <h3>Entrás gratis sin dar tus datos</h3>
+          <p>No te pedimos número de celular, mail ni registro en la nube. Al abrir la app se genera tu número <strong>UIN</strong> directamente en tu dispositivo.</p>
+          <div class="tech-note"><strong>Respaldo:</strong> exportá tu identidad y agenda en un archivo <code>.JSON</code> cifrado.</div>
         </div>
 
         <div class="card">
           <div class="step-num">2</div>
-          <h3 data-i18n="s2_h3">Agendás por UIN y chateás en vivo</h3>
-          <p data-i18n-html="s2_p">
-            Compartís tu UIN con quien quieras hablar, lo guardás con un apodo en tu <strong>Agenda UIN privada</strong> y ves al instante si está disponible, ausente o en no molestar.
-          </p>
-          <div class="tech-note" data-i18n-html="s2_note">
-            <strong>Seguridad:</strong> Cifrado extremo a extremo con verificación de autenticidad y huella verificable entre contactos.
-          </div>
+          <h3>Agendás por UIN y chateás en vivo</h3>
+          <p>Guardás el UIN y apodo de tus contactos en tu agenda local privada y ves al instante si están disponibles, ausentes o en no molestar.</p>
+          <div class="tech-note"><strong>Privacidad:</strong> sin directorio público donde extraños puedan buscarte.</div>
         </div>
 
         <div class="card">
           <div class="step-num">3</div>
-          <h3 data-i18n="s3_h3">Lo que hablás, desaparece</h3>
-          <p data-i18n-html="s3_p">
-            El servidor nunca guarda tus mensajes ni archivos. Podés elegir que se borren a los <strong>15 segundos, 1 minuto, 5 minutos</strong> o al cerrar la pestaña, e incluso enviar mensajes de <strong>lectura única (1x)</strong>.
-          </p>
-          <div class="tech-note" data-i18n-html="s3_note">
-            <strong>Seguridad:</strong> Sin almacenamiento de conversaciones ni directorio público donde terceros puedan buscarte.
-          </div>
+          <h3>Lo que hablás, desaparece</h3>
+          <p>El servidor no guarda historial de conversaciones. Podés configurar auto-borrado a los <strong>15 segundos, 1 minuto, 5 minutos</strong> o usar <strong>lectura única (1x)</strong>.</p>
+          <div class="tech-note"><strong>Control local:</strong> descargá la charla en <code>.TXT</code> o limpiá la memoria cuando quieras.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- RECORRIDO VISUAL CON LAS 6 IMÁGENES -->
-  <section id="capturas" style="background: var(--surface-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-    <div class="container">
-      <div class="section-head">
-        <h2 data-i18n="shots_h2">Conocé ICeQiu 99 por dentro</h2>
-        <p data-i18n="shots_p">Hacé clic sobre cualquier pantalla para ampliarla y explorar el menú desplegable, las salas privadas, la agenda y las herramientas de chat.</p>
-      </div>
-
-      <div class="gallery-grid">
-        <article class="shot-card">
-          <div class="shot-img-wrap" data-full="./assets/icq5.png" data-caption="Menú principal desplegable desde la flor clásica de ICQ">
-            <img src="./assets/icq5.png" alt="Menú de la flor de ICeQiu 99 con skins, idioma, PIN y respaldo" />
-          </div>
-          <span class="shot-badge" data-i18n="shot1_badge">Menú de la Flor</span>
-          <h3 data-i18n="shot1_h3">Todo el control en un toque</h3>
-          <p data-i18n-html="shot1_p">
-            Cambiá entre el nuevo tema <strong>ICQ Moderno (Limpio)</strong> o los skins retro de los 90, elegí el tamaño de letra, el idioma de toda la app, sonidos clásicos, PIN de bloqueo y respaldo de identidad.
-          </p>
-        </article>
-
-        <article class="shot-card">
-          <div class="shot-img-wrap" data-full="./assets/icq6.png" data-caption="Chat Directo con bloc de Notas en RAM, respuestas rápidas, traductor y emojis ASCII">
-            <img src="./assets/icq6.png" alt="Chat Directo en ICeQiu 99 con botones de Notas, Nuevo UIN y Respuestas Rápidas" />
-          </div>
-          <span class="shot-badge" data-i18n="shot2_badge">Chat Directo & Notas</span>
-          <h3 data-i18n="shot2_h3">Conversaciones separadas y atajos</h3>
-          <p data-i18n-html="shot2_p">
-            Cada contacto tiene su propio hilo privado. Incluye un bloc <strong>📝 Notas</strong> solo para vos, respuestas rápidas, traductor integrado (<strong>🌐</strong>), emojis ASCII estilo mIRC (<strong>:-)</strong>) y lectura única (<strong>1x</strong>).
-          </p>
-        </article>
-
-        <article class="shot-card">
-          <div class="shot-img-wrap" data-full="./assets/icq4.png" data-caption="Agenda UIN privada guardada únicamente en tu dispositivo">
-            <img src="./assets/icq4.png" alt="Agenda UIN con contacto Jose en estado Disponible" />
-          </div>
-          <span class="shot-badge" data-i18n="shot3_badge">Agenda UIN Local</span>
-          <h3 data-i18n="shot3_h3">Tus contactos son solo tuyos</h3>
-          <p data-i18n-html="shot3_p">
-            No existe un directorio público donde extraños puedan buscarte. Guardás el UIN y apodo en tu propio dispositivo, ves su estado en vivo (<strong>Disponible, Ausente, No molestar</strong>) y verificás conexión al instante.
-          </p>
-        </article>
-
-        <article class="shot-card">
-          <div class="shot-img-wrap" data-full="./assets/icq3.png" data-caption="Desenfoque automático de privacidad al cambiar de ventana o perder foco">
-            <img src="./assets/icq3.png" alt="Pantalla difuminada automáticamente para proteger tu UIN y contactos" />
-          </div>
-          <span class="shot-badge" data-i18n="shot4_badge">Privacidad Visual</span>
-          <h3 data-i18n="shot4_h3">Escudo anti-miradas indiscretas</h3>
-          <p data-i18n-html="shot4_p">
-            Si cambiás de ventana o alguien se acerca a tu pantalla, ICeQiu difumina automáticamente tu UIN y tus conversaciones. También podés bloquear la pantalla al instante con un <strong>PIN local</strong>.
-          </p>
-        </article>
-
-        <article class="shot-card">
-          <div class="shot-img-wrap" data-full="./assets/icq1.png" data-caption="Salas Privadas grupales con menciones @apodo, tema fijado y notas de voz">
-            <img src="./assets/icq1.png" alt="Pestaña Salas Privadas en ICeQiu 99" />
-          </div>
-          <span class="shot-badge" data-i18n="shot5_badge">Salas Privadas</span>
-          <h3 data-i18n="shot5_h3">Grupos cerrados con menciones</h3>
-          <p data-i18n-html="shot5_p">
-            Creá salas grupales cifradas, sumá contactos desde tu agenda, fijá un tema temporal en cabecera, grabá notas de voz (<strong>🎤</strong>) y mencioná miembros con <strong>@apodo</strong> para destacarles el aviso.
-          </p>
-        </article>
-
-        <article class="shot-card">
-          <div class="shot-img-wrap" data-full="./assets/icq2.png" data-caption="Código de invitación efímero de un solo uso con vencimiento a los 30 minutos">
-            <img src="./assets/icq2.png" alt="Modal con código de invitación de sala privada que caduca en 30 minutos" />
-          </div>
-          <span class="shot-badge" data-i18n="shot6_badge">Invitaciones Efímeras</span>
-          <h3 data-i18n="shot6_h3">Códigos de acceso de un solo uso</h3>
-          <p data-i18n-html="shot6_p">
-            Para invitar a alguien a una sala privada se genera un código único que <strong>caduca automáticamente a los 30 minutos o tras 1 ingreso</strong>, evitando enlaces permanentes filtrados.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- TODAS LAS FUNCIONES v6.17 -->
+  <!-- CARACTERÍSTICAS -->
   <section id="funciones">
     <div class="container">
       <div class="section-head">
-        <h2 data-i18n-html="feat_h2">Todo lo que incluye ICeQiu 99 (<code>v6.17</code>)</h2>
-        <p data-i18n="feat_p">Pensado para conversar libremente desde la compu o el celular sin sacrificar comodidad.</p>
+        <h2>Características de ICeQiu 99 (<code>v6.17</code>)</h2>
+        <p>La aplicación es <strong>gratis</strong> en su base de mensajería privada, pensada para funcionar en PC y celular sin guardar historial en servidores.</p>
       </div>
 
       <div class="grid-3">
         <div class="card">
+          <div class="card-icon">🔒</div>
+          <h3>Cifrado E2EE en Memoria RAM</h3>
+          <p>Intercambio de llaves ECDH P-384 y cifrado AES-256-GCM en el cliente, con firma criptográfica de paquetes y cola temporal en RAM para reconexiones.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📒</div>
+          <h3>Agenda UIN, Perfil y Estados</h3>
+          <p>Guardá contactos con apodo local, editá tu perfil con foto y datos, consultá estados de presencia en vivo y usá el bloc de <strong>Notas</strong> o respuestas rápidas.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⏱️</div>
+          <h3>Auto-borrado, Lectura Única (1x) y Archivos</h3>
+          <p>Mensajes con temporizador o de lectura única (1x), envío de archivos/multimedia en RAM, respaldo cifrado <code>.JSON</code> y exportación de charla en <code>.TXT</code>.</p>
+        </div>
+
+        <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 data-i18n="f1_h3">6 Idiomas y Traductor en el Chat</h3>
-          <p data-i18n-html="f1_p">
-            Cambiá toda la interfaz entre <strong>Español, English, Português, Italiano, Français y Deutsch</strong>. Traducí textos antes de enviarlos o tocá <strong>🌐</strong> en cualquier burbuja recibida para entender al instante.
-          </p>
+          <h3>6 Idiomas y Emojis ASCII</h3>
+          <p>Interfaz disponible en 6 idiomas, skins clásicos y modernos, y catálogo de emoticones ASCII clásicos estilo mIRC.</p>
         </div>
 
         <div class="card">
-          <div class="card-icon">:-)</div>
-          <h3 data-i18n="f2_h3">Emojis ASCII Clásicos (mIRC)</h3>
-          <p data-i18n-html="f2_p">
-            Un catálogo integrado con <strong>59 emoticones ASCII clásicos</strong> (<code>:-)</code>, <code>XD</code>, <code>\o/</code>, <code>¯\_(ツ)_/¯</code>, <code>@}-&gt;--</code>, <code>c[_]</code>) con buscador y descripción de cada uno.
-          </p>
+          <div class="card-icon">🔐</div>
+          <h3>Salas Públicas y Salas Privadas</h3>
+          <p>Participá en salas públicas abiertas para usuarios registrados o sumate a salas privadas mediante invitación.</p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🔊</div>
-          <h3 data-i18n="f3_h3">Sonidos Clásicos + Tema Moderno</h3>
-          <p data-i18n-html="f3_p">
-            Conserva el mítico aviso sonoro de ICQ (silenciable en un clic) y suma el nuevo estilo visual <strong>ICQ Moderno (Limpio)</strong> junto a 4 skins retro y modo oscuro.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">📎</div>
-          <h3 data-i18n="f4_h3">Archivos y Multimedia</h3>
-          <p data-i18n-html="f4_p">
-            Enviá fotos, videos, audios o documentos de hasta 15 MB cifrados de punta a punta. Nada se descarga solo: vos decidís si guardarlo en tu dispositivo o descargar la charla en <code>.TXT</code>.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🪪</div>
-          <h3 data-i18n="f5_h3">Identidad Portable (.JSON Cifrado)</h3>
-          <p data-i18n-html="f5_p">
-            Tu sesión resiste recargas en el navegador. Además podés exportar tu identidad y tu agenda en un archivo <code>.JSON</code> protegido con contraseña para llevarla a otro equipo o celular.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">☣️</div>
-          <h3 data-i18n="f6_h3">Autodestrucción Total de Cuenta</h3>
-          <p data-i18n-html="f6_p">
-            Si alguna vez querés desaparecer por completo, el botón <strong>Autodestruir Cuenta</strong> revoca tu UIN, invalida tus invitaciones y purga tus llaves locales en el acto.
-          </p>
+          <div class="card-icon">🛡️</div>
+          <h3>Bloqueo por PIN, Foco y Baja</h3>
+          <p>PIN de bloqueo/inactividad, desenfoque al perder foco, verificación de Safety Number y autodestrucción de cuenta.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECCIÓN APP ANDROID -->
-  <section id="apk-android" style="background: var(--surface-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <!-- RECORRIDO VISUAL -->
+  <section id="capturas" style="background: var(--surface-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div class="container">
       <div class="section-head">
-        <h2 data-i18n="apk_h2">ICeQiu 99 en Android</h2>
-        <p data-i18n="apk_p">Llevá el chat efímero en tu celular con notificaciones y recepción de mensajes incluso cuando apagás la pantalla.</p>
+        <h2>Recorrido visual de ICeQiu 99</h2>
+        <p>Hacé clic sobre cualquier captura para ampliarla y ver cómo se organiza en PC y celular.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="shot-card">
+          <div class="shot-img-wrap" data-full="./assets/icq5.png" data-caption="Menú de la flor con temas, idioma, seguridad y respaldo">
+            <img src="./assets/icq5.png" alt="Menú de la flor" />
+          </div>
+          <span class="shot-badge">Menú Principal</span>
+          <h3>Temas, idiomas y seguridad</h3>
+          <p>Accedé a perfil, skins, tamaño de letra, idioma, PIN y respaldo.</p>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-img-wrap" data-full="./assets/icq6.png" data-caption="Chat Directo con bloc de Notas y respuestas rápidas">
+            <img src="./assets/icq6.png" alt="Chat Directo" />
+          </div>
+          <span class="shot-badge">Chat Directo</span>
+          <h3>Hilos aislados y atajos</h3>
+          <p>Incluye Notas en RAM, respuestas rápidas, emojis ASCII mIRC y lectura 1x.</p>
+        </article>
+
+        <article class="shot-card">
+          <div class="shot-img-wrap" data-full="./assets/icq1.png" data-caption="Salas privadas con miembros y herramientas">
+            <img src="./assets/icq1.png" alt="Salas Privadas" />
+          </div>
+          <span class="shot-badge">Salas</span>
+          <h3>Grupos y comunicación en vivo</h3>
+          <p>Organizá conversaciones en sala con avisos, audio y administración.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- DOS PLANES: GRATUITO Y PRO MENSUAL -->
+  <section id="planes" style="background: var(--surface-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <div class="pill-tag gold">💎 Planes de ICeQiu 99 · Gratis vs PRO Mensual</div>
+        <h2>Dos planes: Gratuito y PRO (pago mensual)</h2>
+        <p>ICeQiu 99 es <strong>gratis</strong> en su base principal; el plan <strong>PRO</strong> tiene un valor de <strong>$2 USD por mes</strong> (se abona cada mes) y se autovalida tras efectuar el pago.</p>
       </div>
 
       <div class="grid-2">
-        <div class="tech-panel">
-          <div class="pill-tag" data-i18n="apk_l_pill">📱 Uso cotidiano en el celular</div>
-          <h3 style="font-size: 1.25rem; margin-bottom: 10px;" data-i18n="apk_l_h3">¿Qué ganás usando la app en Android?</h3>
-          <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 14px;" data-i18n-html="apk_l_p">
-            Mientras la versión web corre directo en tu navegador, la aplicación para <strong>Android</strong> funciona en segundo plano para que no pierdas mensajes ni descargas en el celular.
-          </p>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.94rem; color: var(--muted);">
-            <li data-i18n-html="apk_b1"><strong style="color: var(--text);">🔔 Avisos en pantalla:</strong> recibí notificaciones cuando entra un mensaje cifrado sin tener que mirar todo el tiempo el navegador.</li>
-            <li data-i18n-html="apk_b2"><strong style="color: var(--text);">📥 Guardado directo en Descargas:</strong> descargá tus respaldos <code>.JSON</code> cifrados, transcripciones <code>.TXT</code> o archivos recibidos directo a la carpeta <em>Descargas</em> del celular.</li>
-            <li data-i18n-html="apk_b3"><strong style="color: var(--text);">🔄 Siempre actualizada:</strong> las mejoras de interfaz, idiomas, traductor y salas se reflejan automáticamente sin tener que reinstalar cada versión.</li>
+        <div class="compare-panel">
+          <div class="pill-tag">🆓 Plan Gratuito</div>
+          <div class="price-tag">$0 <span style="font-size:0.95rem; font-weight:600; color:var(--muted);">· Gratis</span></div>
+          <p style="color:var(--muted); font-size:0.94rem;">Todo lo esencial para chatear de forma privada y efímera sin costo.</p>
+          <ul class="feature-list">
+            <li><strong style="color:var(--text);">💬 Chat Directo E2EE:</strong> cifrado extremo a extremo en memoria RAM con hilos por contacto.</li>
+            <li><strong style="color:var(--text);">📒 Agenda UIN Local y Perfil:</strong> guardá UIN y apodo, configurá tu perfil/foto y revisá estados en vivo.</li>
+            <li><strong style="color:var(--text);">🌐 Salas Públicas:</strong> entrá o creá salas públicas abiertas para usuarios registrados.</li>
+            <li><strong style="color:var(--text);">⏱️ Auto-borrar, 1x y Notas:</strong> temporizador (15s, 1m, 5m), lectura única (1x), bloc 📝 Notas y respuestas rápidas.</li>
+            <li><strong style="color:var(--text);">📎 Archivos (hasta 15 MB), Respaldos y Seguridad:</strong> envío cifrado, respaldo .JSON, charla .TXT, firma ECDSA, PIN, desenfoque al perder foco y autodestrucción de cuenta.</li>
           </ul>
-          <div class="hero-cta" style="margin-top: 20px; margin-bottom: 0;">
-            <a href="./ICeQiu99-v6.17.apk" download class="btn btn-primary" data-i18n="apk_dl_btn">📲 Descargar App Android (.APK)</a>
+          <div class="hero-cta" style="margin-top:6px; margin-bottom:0;">
+            <a href="#empezar" class="btn btn-primary">🚀 Usar Plan Gratuito</a>
           </div>
         </div>
 
-        <div class="tech-panel">
-          <div class="pill-tag" data-i18n="apk_r_pill">⚙️ Configuración rápida</div>
-          <h3 style="font-size: 1.25rem; margin-bottom: 10px;" data-i18n="apk_r_h3">Recomendación en el celular</h3>
-          <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 14px;" data-i18n="apk_r_p">
-            Para que el celular no cierre la conexión cuando bloqueás la pantalla o pasás a otra aplicación, seguí estos dos pasos al instalarla:
-          </p>
-          <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.94rem; color: var(--muted);">
-            <li data-i18n-html="apk_s1"><strong style="color: var(--text);">1. Permitir notificaciones:</strong> aceptá el permiso cuando te lo solicite la app al abrirla por primera vez para recibir alertas de mensajes nuevos.</li>
-            <li data-i18n-html="apk_s2"><strong style="color: var(--text);">2. Sin restricción de batería:</strong> excluí a <em>ICeQiu 99</em> del ahorro agresivo de batería en los ajustes del celular para mantener la recepción activa en segundo plano.</li>
+        <div class="compare-panel pro-highlight">
+          <div class="pill-tag gold">💎 Plan PRO · Pago Mensual</div>
+          <div class="price-tag" style="color:var(--gold);">$2 USD / mes <span style="font-size:0.95rem; font-weight:600; color:var(--muted);">· Se abona cada mes</span></div>
+          <p style="color:var(--muted); font-size:0.94rem;">Suscripción mensual de <strong>$2 USD por mes</strong> (se abona todos los meses) con autovalidación tras el pago.</p>
+          <ul class="feature-list">
+            <li><strong style="color:var(--text);">🌐 Traductor en Chat y Burbujas [PRO · $2/mes]:</strong> traducí textos antes de enviarlos y traducí burbujas recibidas en 6 idiomas.</li>
+            <li><strong style="color:var(--text);">🔐 Crear Salas Privadas y Extras de Sala [PRO · $2/mes]:</strong> creá salas propias, fijá 📌 Tema, grabá notas de voz (🎤), mencioná con @ y rotá clave (🔑).</li>
+            <li><strong style="color:var(--text);">🎭 Identidades / UINs Múltiples [PRO · $2/mes]:</strong> guardá y alterná entre distintos UINs en el mismo dispositivo o creá nuevos.</li>
+            <li><strong style="color:var(--text);">🕵️ PIN de Coacción / Señuelo [PRO · $2/mes]:</strong> PIN alternativo que vacía los chats en RAM al desbloquear.</li>
+            <li><strong style="color:var(--text);">🧹 Limpieza EXIF / 75 MB y 🎛️ Cambio de Tono [PRO · $2/mes]:</strong> limpia metadatos EXIF, sube el límite hasta 75 MB y modifica el tono de voz (más las funciones PRO nuevas que se sumen).</li>
           </ul>
-          <div class="tech-note" style="margin-top: 18px;" data-i18n-html="apk_r_note">
-            <strong>Importante:</strong> si tu celular está momentáneamente sin señal o suspendido, los mensajes cifrados se entregan automáticamente en cuanto vuelve a conectarse.
+          <div class="hero-cta" style="margin-top:6px; margin-bottom:0;">
+            <a href="https://ko-fi.com/iceqiu99/tiers" target="_blank" rel="noopener" class="btn btn-gold">💎 Activar Plan PRO ($2 USD / mes)</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA EMPEZAR -->
-  <section id="empezar">
+  <!-- APOYAR A ICEQIU PARA MANTENER LA PARTE GRATUITA -->
+  <section id="apoyar">
     <div class="container">
-      <div class="tech-panel" style="text-align: center; max-width: 780px; margin: 0 auto; border-color: var(--accent-border);">
-        <div class="pill-tag" data-i18n="cta_pill">✨ Listo para usar · Sin registro previo</div>
-        <h2 style="font-size: 1.9rem; margin-bottom: 12px;" data-i18n="cta_h2">Probá ICeQiu 99 en tu navegador o celular</h2>
-        <p style="color: var(--muted); max-width: 56ch; margin: 0 auto 24px;" data-i18n-html="cta_p">
-          Creá tu UIN en un clic, guardá tu respaldo cifrado <code>.JSON</code> y empezá a chatear con privacidad real.
-        </p>
-        <div class="hero-cta" style="justify-content: center; margin-bottom: 0;">
-          <a href="https://iceqiu99.onrender.com" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="cta_web">🌐 Abrir Web App ICeQiu 99</a>
-          <a href="./ICeQiu99-v6.17.apk" download class="btn btn-outline" data-i18n="apk_dl_btn">📲 Descargar App Android (.APK)</a>
-          <a href="https://ko-fi.com/iceqiu99" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn_donate">☕ Apoyar a ICeQiu</a>
+      <div class="support-spotlight">
+        <div style="max-width:680px;">
+          <div class="pill-tag">☕ Sostenimiento comunitario · Mantener lo gratuito</div>
+          <h2 style="font-size:1.75rem; margin-bottom:8px;">Apoyá a ICeQiu para mantener la parte gratuita</h2>
+          <p style="color:var(--muted); font-size:0.98rem; margin-bottom:8px;">
+            ICeQiu 99 es <strong>gratis</strong> en su base de mensajería privada y no depende de publicidad invasiva ni venta de datos. Tu apoyo económico ayuda a sostener la infraestructura del servidor, las actualizaciones y la disponibilidad continua de la versión gratuita para todos.
+          </p>
+          <p style="color:var(--muted); font-size:0.94rem;">
+            Al tocar el botón de donar vas directo a la sección de donación en Ko-fi.
+          </p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="https://ko-fi.com/iceqiu99" target="_blank" rel="noopener" class="btn btn-gold">☕ Apoyar a ICeQiu</a>
+          <a href="#empezar" class="btn btn-primary">🌐 Abrir App</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- EMPEZAR / ANDROID -->
+  <section id="empezar" style="background: var(--surface-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="grid-2">
+        <div class="tech-panel">
+          <div class="pill-tag">🌐 Web y Celular</div>
+          <h3 style="font-size:1.25rem; margin-bottom:10px;">Probá ICeQiu 99 gratis en tu navegador</h3>
+          <p style="color:var(--muted); margin-bottom:14px;">
+            Creá tu UIN gratis en segundos, guardá tu respaldo <code>.JSON</code> cifrado y usá la app desde PC o celular.
+          </p>
+          <div class="hero-cta" style="margin-bottom:0;">
+            <a href="https://iceqiu99.onrender.com" target="_blank" rel="noopener" class="btn btn-primary">🌐 Abrir Web App ICeQiu 99</a>
+          </div>
+        </div>
+
+        <div id="apk-android" class="tech-panel">
+          <div class="pill-tag">📱 App Android</div>
+          <h3 style="font-size:1.25rem; margin-bottom:10px;">Instalá la app en Android</h3>
+          <p style="color:var(--muted); margin-bottom:14px;">
+            Pensada para recibir avisos y mantener el canal activo en el celular. Permití notificaciones y excluí la app del ahorro agresivo de batería al instalarla.
+          </p>
+          <div class="hero-cta" style="margin-bottom:0;">
+            <a href="./ICeQiu99-v6.17.apk" download class="btn btn-outline">📲 Descargar App Android (.APK)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
   <section id="faq">
     <div class="container">
       <div class="section-head">
-        <h2 data-i18n="faq_h2">Preguntas Frecuentes</h2>
-        <p data-i18n="faq_p">Dudas habituales sobre privacidad, recuperación de cuenta y funcionamiento.</p>
+        <h2>Preguntas Frecuentes</h2>
+        <p>Dudas habituales sobre el uso gratuito, el apoyo al proyecto, la privacidad y el respaldo.</p>
       </div>
 
       <div class="faq-list">
         <details class="faq-item">
-          <summary><span data-i18n="q1_s">¿Qué pasa si borro los datos del navegador o cambio de celular?</span> <span>+</span></summary>
-          <p data-i18n-html="q1_p">
-            Como ICeQiu no guarda tus claves ni contactos en servidores centrales, si limpiás el navegador sin respaldo perderás ese UIN. Por eso, apenas creás tu identidad te recomendamos descargar tu archivo <strong>Exportar identidad (.JSON)</strong> protegido con contraseña para restaurarlo en cualquier dispositivo.
+          <summary><span>¿Cómo funciona el pago del plan PRO ($2 USD por mes)?</span> <span>+</span></summary>
+          <p>
+            El plan <strong>PRO es mensual ($2 USD por mes)</strong>: se abona todos los meses para mantener activas las funciones PRO, y el botón de membresía lleva directo a la sección de membresías.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary><span data-i18n="q2_s">¿Alguien puede encontrarme buscando mi nombre o mi número?</span> <span>+</span></summary>
-          <p data-i18n-html="q2_p">
-            No. No existe ningún buscador ni directorio público de usuarios. La única forma de que alguien te escriba es que vos le pases tu número <strong>UIN</strong> (o un código de invitación temporal de 30 minutos para una sala privada).
+          <summary><span>¿ICeQiu 99 es gratis?</span> <span>+</span></summary>
+          <p>
+            Sí. La base de <strong>ICeQiu 99 es gratis</strong>: podés generar tu UIN, agendar contactos, chatear con cifrado E2EE en memoria RAM, usar auto-borrado y lectura única (1x), enviar archivos y exportar tu respaldo.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary><span data-i18n="q3_s">¿Alguien externo puede leer mis mensajes?</span> <span>+</span></summary>
-          <p data-i18n="q3_p">
-            No. Los mensajes y archivos se cifran dentro de tu dispositivo antes de salir hacia internet usando llaves que solo tienen vos y tu contacto. Nunca se guarda historial de conversaciones.
+          <summary><span>¿Para qué sirve apoyar a ICeQiu?</span> <span>+</span></summary>
+          <p>
+            Tu aporte ayuda a mantener el servidor, el desarrollo y las actualizaciones para que la versión gratuita siga disponible sin anuncios ni venta de datos.
           </p>
         </details>
 
         <details class="faq-item">
-          <summary><span data-i18n="q4_s">¿Funciona si el otro usuario tiene el celular con la pantalla apagada?</span> <span>+</span></summary>
-          <p data-i18n="q4_p">
+          <summary><span>¿Qué pasa si borro los datos del navegador o cambio de celular?</span> <span>+</span></summary>
+          <p>
+            Como ICeQiu no guarda tus claves ni contactos en servidores centrales, si limpiás el navegador sin respaldo perderás ese UIN. Te recomendamos descargar tu archivo <strong>Exportar identidad (.JSON)</strong> protegido con contraseña para restaurarlo en cualquier dispositivo.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary><span>¿Alguien puede encontrarme buscando mi nombre o mi número?</span> <span>+</span></summary>
+          <p>
+            No. No existe ningún buscador ni directorio público de usuarios. La única forma de que alguien te escriba es que vos le pases tu número <strong>UIN</strong> o un código de invitación temporal para una sala privada.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary><span>¿Alguien externo puede leer mis mensajes?</span> <span>+</span></summary>
+          <p>
+            No. Los mensajes y archivos se cifran dentro de tu dispositivo antes de salir hacia internet usando llaves compartidas entre vos y tu contacto, y el servidor no conserva historial de conversaciones.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary><span>¿Funciona si el otro usuario tiene el celular con la pantalla apagada?</span> <span>+</span></summary>
+          <p>
             Sí. La app Android mantiene la conexión activa en segundo plano y los mensajes cifrados pendientes se entregan automáticamente en cuanto el celular vuelve a conectarse.
           </p>
         </details>
@@ -551,419 +568,31 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer>
     <div class="container footer-inner">
       <div>
         <strong>ICeQiu 99 · Mensajero Soberano E2EE (v6.17)</strong><br />
-        <span data-i18n-html="foot_author">Creado por Krakatoa · Contacto: <a href="mailto:krakatoa_design@protonmail.com" style="color: var(--accent); font-weight: 600;">krakatoa_design@protonmail.com</a></span>
+        <span>Creado por Krakatoa · Contacto: <a href="mailto:krakatoa_design@protonmail.com" style="color: var(--accent); font-weight: 600;">krakatoa_design@protonmail.com</a></span>
       </div>
       <div>
-        <a href="https://ko-fi.com/iceqiu99" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 700; margin-right: 14px;" data-i18n="btn_donate">☕ Apoyar a ICeQiu</a>
-        <span data-i18n="foot_right">Cero historial · Cifrado extremo a extremo · Privacidad por diseño</span>
+        <a href="https://ko-fi.com/iceqiu99" target="_blank" rel="noopener" style="color: var(--gold); font-weight: 700; margin-right: 14px;">☕ Apoyar a ICeQiu</a>
+        <span>Gratis en su base · E2EE en RAM</span>
       </div>
     </div>
   </footer>
 
-  <!-- LIGHTBOX -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
     <div class="lightbox-inner">
       <img id="lightbox-img" src="" alt="Vista ampliada de ICeQiu 99" />
       <div id="lightbox-caption" class="lightbox-caption"></div>
-      <button id="lightbox-close" class="btn btn-primary" type="button" data-i18n="btn_close">Cerrar vista</button>
+      <button id="lightbox-close" class="btn btn-primary" type="button">Cerrar vista</button>
     </div>
   </div>
 
   <script>
-    const WEB_I18N = {
-      es: {
-        nav_how: "¿Cómo funciona?", nav_shots: "Recorrido visual", nav_features: "Funciones", nav_android: "App Android", nav_faq: "Preguntas",
-        btn_theme: "🌓 Tema", btn_donate: "☕ Apoyar a ICeQiu", btn_open_app: "Abrir App", btn_close: "Cerrar vista",
-        hero_pill: "🔒 Cero historial en servidores · Nuevo tema ICQ Moderno",
-        hero_h1: "Chateá sin dejar rastro, con la mística de los <span>90</span> y seguridad de hoy.",
-        hero_lead: "<strong>ICeQiu 99</strong> es un mensajero instantáneo donde tus conversaciones viven únicamente en la memoria temporal de tu dispositivo. Sin pedir tu teléfono, sin correo electrónico y sin bases de datos con tus chats.",
-        cta_start: "🚀 Empezar a chatear ahora", cta_apk: "📲 Descargar para Android", cta_shots: "👀 Ver capturas reales",
-        badge_uin: "🆔 Identidad por UIN numérico", badge_burn: "⏱️ Mensajes auto-destructivos", badge_lang: "🌐 6 idiomas + traductor en chat", badge_plat: "📱 Web y App Android",
-        hero_cap: "Vista real de <strong>ICeQiu 99 v6.17</strong> con el nuevo tema <em>ICQ Moderno (Limpio)</em>.",
-        how_h2: "Simple para cualquier persona. Seguro desde el diseño.",
-        how_p: "Pensado para que puedas usarlo en segundos sin conocimientos técnicos, pero respaldado por cifrado moderno extremo a extremo.",
-        s1_h3: "Entrás sin dar tus datos", s1_p: "No te pedimos número de celular, mail ni registro en la nube. Al abrir la app se crea tu propio número <strong>UIN</strong> (como en el ICQ original) directamente en tu dispositivo.",
-        s1_note: "<strong>Seguridad:</strong> Llaves criptográficas generadas localmente en tu dispositivo; tu identidad nunca se crea en un servidor.",
-        s2_h3: "Agendás por UIN y chateás en vivo", s2_p: "Compartís tu UIN con quien quieras hablar, lo guardás con un apodo en tu <strong>Agenda UIN privada</strong> y ves al instante si está disponible, ausente o en no molestar.",
-        s2_note: "<strong>Seguridad:</strong> Cifrado extremo a extremo con verificación de autenticidad y huella verificable entre contactos.",
-        s3_h3: "Lo que hablás, desaparece", s3_p: "El servidor nunca guarda tus mensajes ni archivos. Podés elegir que se borren a los <strong>15 segundos, 1 minuto, 5 minutos</strong> o al cerrar la pestaña, e incluso enviar mensajes de <strong>lectura única (1x)</strong>.",
-        s3_note: "<strong>Seguridad:</strong> Sin almacenamiento de conversaciones ni directorio público donde terceros puedan buscarte.",
-        shots_h2: "Conocé ICeQiu 99 por dentro", shots_p: "Hacé clic sobre cualquier pantalla para ampliarla y explorar el menú desplegable, las salas privadas, la agenda y las herramientas de chat.",
-        shot1_badge: "Menú de la Flor", shot1_h3: "Todo el control en un toque", shot1_p: "Cambiá entre el nuevo tema <strong>ICQ Moderno (Limpio)</strong> o los skins retro de los 90, elegí el tamaño de letra, el idioma de toda la app, sonidos clásicos, PIN de bloqueo y respaldo de identidad.",
-        shot2_badge: "Chat Directo & Notas", shot2_h3: "Conversaciones separadas y atajos", shot2_p: "Cada contacto tiene su propio hilo privado. Incluye un bloc <strong>📝 Notas</strong> solo para vos, respuestas rápidas, traductor integrado (<strong>🌐</strong>), emojis ASCII estilo mIRC (<strong>:-)</strong>) y lectura única (<strong>1x</strong>).",
-        shot3_badge: "Agenda UIN Local", shot3_h3: "Tus contactos son solo tuyos", shot3_p: "No existe un directorio público donde extraños puedan buscarte. Guardás el UIN y apodo en tu propio dispositivo, ves su estado en vivo (<strong>Disponible, Ausente, No molestar</strong>) y verificás conexión al instante.",
-        shot4_badge: "Privacidad Visual", shot4_h3: "Escudo anti-miradas indiscretas", shot4_p: "Si cambiás de ventana o alguien se acerca a tu pantalla, ICeQiu difumina automáticamente tu UIN y tus conversaciones. También podés bloquear la pantalla al instante con un <strong>PIN local</strong>.",
-        shot5_badge: "Salas Privadas", shot5_h3: "Grupos cerrados con menciones", shot5_p: "Creá salas grupales cifradas, sumá contactos desde tu agenda, fijá un tema temporal en cabecera, grabá notas de voz (<strong>🎤</strong>) y mencioná miembros con <strong>@apodo</strong> para destacarles el aviso.",
-        shot6_badge: "Invitaciones Efímeras", shot6_h3: "Códigos de acceso de un solo uso", shot6_p: "Para invitar a alguien a una sala privada se genera un código único que <strong>caduca automáticamente a los 30 minutos o tras 1 ingreso</strong>, evitando enlaces permanentes filtrados.",
-        feat_h2: "Todo lo que incluye ICeQiu 99 (<code>v6.17</code>)", feat_p: "Pensado para conversar libremente desde la compu o el celular sin sacrificar comodidad.",
-        f1_h3: "6 Idiomas y Traductor en el Chat", f1_p: "Cambiá toda la interfaz entre <strong>Español, English, Português, Italiano, Français y Deutsch</strong>. Traducí textos antes de enviarlos o tocá <strong>🌐</strong> en cualquier burbuja recibida para entender al instante.",
-        f2_h3: "Emojis ASCII Clásicos (mIRC)", f2_p: "Un catálogo integrado con <strong>59 emoticones ASCII clásicos</strong> (<code>:-)</code>, <code>XD</code>, <code>\o/</code>, <code>¯\_(ツ)_/¯</code>, <code>@}-&gt;--</code>, <code>c[_]</code>) con buscador y descripción de cada uno.",
-        f3_h3: "Sonidos Clásicos + Tema Moderno", f3_p: "Conserva el mítico aviso sonoro de ICQ (silenciable en un clic) y suma el nuevo estilo visual <strong>ICQ Moderno (Limpio)</strong> junto a 4 skins retro y modo oscuro.",
-        f4_h3: "Archivos y Multimedia", f4_p: "Enviá fotos, videos, audios o documentos de hasta 15 MB cifrados de punta a punta. Nada se descarga solo: vos decidís si guardarlo en tu dispositivo o descargar la charla en <code>.TXT</code>.",
-        f5_h3: "Identidad Portable (.JSON Cifrado)", f5_p: "Tu sesión resiste recargas en el navegador. Además podés exportar tu identidad y tu agenda en un archivo <code>.JSON</code> protegido con contraseña para llevarla a otro equipo o celular.",
-        f6_h3: "Autodestrucción Total de Cuenta", f6_p: "Si alguna vez querés desaparecer por completo, el botón <strong>Autodestruir Cuenta</strong> revoca tu UIN, invalida tus invitaciones y purga tus llaves locales en el acto.",
-        apk_h2: "ICeQiu 99 en Android", apk_p: "Llevá el chat efímero en tu celular con notificaciones y recepción de mensajes incluso cuando apagás la pantalla.",
-        apk_l_pill: "📱 Uso cotidiano en el celular", apk_l_h3: "¿Qué ganás usando la app en Android?",
-        apk_l_p: "Mientras la versión web corre directo en tu navegador, la aplicación para <strong>Android</strong> funciona en segundo plano para que no pierdas mensajes ni descargas en el celular.",
-        apk_b1: "<strong style='color: var(--text);'>🔔 Avisos en pantalla:</strong> recibí notificaciones cuando entra un mensaje cifrado sin tener que mirar todo el tiempo el navegador.",
-        apk_b2: "<strong style='color: var(--text);'>📥 Guardado directo en Descargas:</strong> descargá tus respaldos <code>.JSON</code> cifrados, transcripciones <code>.TXT</code> o archivos recibidos directo a la carpeta <em>Descargas</em> del celular.",
-        apk_b3: "<strong style='color: var(--text);'>🔄 Siempre actualizada:</strong> las mejoras de interfaz, idiomas, traductor y salas se reflejan automáticamente sin tener que reinstalar cada versión.",
-        apk_dl_btn: "📲 Descargar App Android (.APK)",
-        apk_r_pill: "⚙️ Configuración rápida", apk_r_h3: "Recomendación en el celular",
-        apk_r_p: "Para que el celular no cierre la conexión cuando bloqueás la pantalla o pasás a otra aplicación, seguí estos dos pasos al instalarla:",
-        apk_s1: "<strong style='color: var(--text);'>1. Permitir notificaciones:</strong> aceptá el permiso cuando te lo solicite la app al abrirla por primera vez para recibir alertas de mensajes nuevos.",
-        apk_s2: "<strong style='color: var(--text);'>2. Sin restricción de batería:</strong> excluí a <em>ICeQiu 99</em> del ahorro agresivo de batería en los ajustes del celular para mantener la recepción activa en segundo plano.",
-        apk_r_note: "<strong>Importante:</strong> si tu celular está momentáneamente sin señal o suspendido, los mensajes cifrados se entregan automáticamente en cuanto vuelve a conectarse.",
-        cta_pill: "✨ Listo para usar · Sin registro previo", cta_h2: "Probá ICeQiu 99 en tu navegador o celular",
-        cta_p: "Creá tu UIN en un clic, guardá tu respaldo cifrado <code>.JSON</code> y empezá a chatear con privacidad real.",
-        cta_web: "🌐 Abrir Web App ICeQiu 99",
-        faq_h2: "Preguntas Frecuentes", faq_p: "Dudas habituales sobre privacidad, recuperación de cuenta y funcionamiento.",
-        q1_s: "¿Qué pasa si borro los datos del navegador o cambio de celular?",
-        q1_p: "Como ICeQiu no guarda tus claves ni contactos en servidores centrales, si limpiás el navegador sin respaldo perderás ese UIN. Por eso, apenas creás tu identidad te recomendamos descargar tu archivo <strong>Exportar identidad (.JSON)</strong> protegido con contraseña para restaurarlo en cualquier dispositivo.",
-        q2_s: "¿Alguien puede encontrarme buscando mi nombre o mi número?",
-        q2_p: "No. No existe ningún buscador ni directorio público de usuarios. La única forma de que alguien te escriba es que vos le pases tu número <strong>UIN</strong> (o un código de invitación temporal de 30 minutos para una sala privada).",
-        q3_s: "¿Alguien externo puede leer mis mensajes?",
-        q3_p: "No. Los mensajes y archivos se cifran dentro de tu dispositivo antes de salir hacia internet usando llaves que solo tienen vos y tu contacto. Nunca se guarda historial de conversaciones.",
-        q4_s: "¿Funciona si el otro usuario tiene el celular con la pantalla apagada?",
-        q4_p: "Sí. La app Android mantiene la conexión activa en segundo plano y los mensajes cifrados pendientes se entregan automáticamente en cuanto el celular vuelve a conectarse.",
-        foot_author: "Creado por Krakatoa · Contacto: <a href='mailto:krakatoa_design@protonmail.com' style='color: var(--accent); font-weight: 600;'>krakatoa_design@protonmail.com</a>",
-        foot_right: "Cero historial · Cifrado extremo a extremo · Privacidad por diseño"
-      },
-      en: {
-        nav_how: "How it works", nav_shots: "Visual tour", nav_features: "Features", nav_android: "Android App", nav_faq: "FAQ",
-        btn_theme: "🌓 Theme", btn_donate: "☕ Support ICeQiu", btn_open_app: "Open App", btn_close: "Close view",
-        hero_pill: "🔒 Zero server history · New Modern ICQ theme",
-        hero_h1: "Chat without leaving a trace, with <span>90s</span> spirit and modern security.",
-        hero_lead: "<strong>ICeQiu 99</strong> is an instant messenger where your chats live in your device's temporary memory. No phone number required, no email, and no chat history stored on servers.",
-        cta_start: "🚀 Start chatting now", cta_apk: "📲 Download for Android", cta_shots: "👀 View screenshots",
-        badge_uin: "🆔 Numeric UIN identity", badge_burn: "⏱️ Auto-delete messages", badge_lang: "🌐 6 languages + chat translator", badge_plat: "📱 Web & Android App",
-        hero_cap: "Real view of <strong>ICeQiu 99 v6.17</strong> with the new <em>Modern ICQ (Clean)</em> theme.",
-        how_h2: "Simple for anyone. Secure by design.",
-        how_p: "Built so you can start in seconds with no technical knowledge, backed by modern end-to-end encryption.",
-        s1_h3: "Join without sharing personal data", s1_p: "We don't ask for a phone number, email, or cloud sign-up. Your personal <strong>UIN</strong> number (classic ICQ style) is generated right on your device.",
-        s1_note: "<strong>Security:</strong> Cryptographic keys created locally on your device; your identity is never created on a server.",
-        s2_h3: "Add by UIN & chat live", s2_p: "Share your UIN with who you want to talk to, save a nickname in your private <strong>UIN Contacts</strong>, and see availability or do-not-disturb status right away.",
-        s2_note: "<strong>Security:</strong> End-to-end encryption with sender authenticity checks and a verifiable safety fingerprint.",
-        s3_h3: "What you say disappears", s3_p: "Messages and files are never stored on servers. Set auto-delete to <strong>15 seconds, 1 minute, 5 minutes</strong> or on tab close, or send <strong>view-once (1x)</strong> messages.",
-        s3_note: "<strong>Security:</strong> No chat history retention and no public user directory where strangers can search for you.",
-        shots_h2: "Inside ICeQiu 99", shots_p: "Click any screenshot to zoom in and explore the flower menu, private rooms, contacts, and chat tools.",
-        shot1_badge: "Flower Menu", shot1_h3: "Full control in one tap", shot1_p: "Switch between the new <strong>Modern ICQ (Clean)</strong> theme or 90s retro skins, pick font size, app language, classic sounds, lock PIN, and identity backup.",
-        shot2_badge: "Direct Chat & Notes", shot2_h3: "Separate threads & shortcuts", shot2_p: "Each contact gets its own private thread. Includes a personal <strong>📝 Notes</strong> pad, quick replies, built-in translator (<strong>🌐</strong>), mIRC ASCII emojis (<strong>:-)</strong>), and view-once (<strong>1x</strong>).",
-        shot3_badge: "Local UIN Contacts", shot3_h3: "Your contacts stay yours", shot3_p: "There is no public directory. Save UINs and nicknames on your own device, check live presence (<strong>Available, Away, Do not disturb</strong>), and refresh status anytime.",
-        shot4_badge: "Visual Privacy", shot4_h3: "Shield against prying eyes", shot4_p: "When your window loses focus or someone walks by, ICeQiu automatically blurs your UIN and chats. You can also lock the screen anytime with a local <strong>PIN</strong>.",
-        shot5_badge: "Private Rooms", shot5_h3: "Closed groups with mentions", shot5_p: "Create encrypted group rooms, add contacts from your list, pin a temporary room topic, send voice notes (<strong>🎤</strong>), and mention members with <strong>@alias</strong>.",
-        shot6_badge: "Ephemeral Invites", shot6_h3: "Single-use invite codes", shot6_p: "Inviting someone to a private room generates a code that <strong>expires automatically after 30 minutes or 1 use</strong>, preventing leaked permanent links.",
-        feat_h2: "Everything in ICeQiu 99 (<code>v6.17</code>)", feat_p: "Made for chatting freely from desktop or phone without giving up convenience.",
-        f1_h3: "6 Languages & Chat Translator", f1_p: "Switch the entire interface across <strong>Español, English, Português, Italiano, Français and Deutsch</strong>. Translate before sending or tap <strong>🌐</strong> on any received bubble.",
-        f2_h3: "Classic ASCII Emojis (mIRC)", f2_p: "Built-in catalog of <strong>59 classic ASCII emoticons</strong> (<code>:-)</code>, <code>XD</code>, <code>\o/</code>, <code>¯\_(ツ)_/¯</code>, <code>@}-&gt;--</code>, <code>c[_]</code>) with search and descriptions.",
-        f3_h3: "Classic Sounds + Modern Theme", f3_p: "Keeps classic ICQ notification sounds (mute in one click) and adds the new <strong>Modern ICQ (Clean)</strong> look alongside 4 retro skins and dark mode.",
-        f4_h3: "Files & Media", f4_p: "Send photos, videos, audio, or files up to 15 MB encrypted end-to-end. Nothing auto-saves: choose to save to your device or export the chat as <code>.TXT</code>.",
-        f5_h3: "Portable Identity (.JSON)", f5_p: "Your session stays across browser reloads. Export your identity and contacts into a password-protected <code>.JSON</code> file to move to another device or phone.",
-        f6_h3: "Full Account Self-Destruct", f6_p: "Whenever you want to wipe everything, <strong>Self-Destruct Account</strong> revokes your UIN, invalidates invites, and purges your local keys immediately.",
-        apk_h2: "ICeQiu 99 on Android", apk_p: "Carry ephemeral chat on your phone with notifications and message delivery even when your screen is off.",
-        apk_l_pill: "📱 Everyday phone use", apk_l_h3: "What do you get with the Android app?",
-        apk_l_p: "While the web version runs in your browser, the <strong>Android</strong> app runs in the background so you don't miss messages or downloads on your phone.",
-        apk_b1: "<strong style='color: var(--text);'>🔔 Screen alerts:</strong> get notifications when an encrypted message arrives without keeping the browser open.",
-        apk_b2: "<strong style='color: var(--text);'>📥 Direct save to Downloads:</strong> save encrypted <code>.JSON</code> backups, <code>.TXT</code> chats, or received files straight to your phone's <em>Downloads</em> folder.",
-        apk_b3: "<strong style='color: var(--text);'>🔄 Always up to date:</strong> UI, language, translator, and room updates apply automatically without reinstalling every version.",
-        apk_dl_btn: "📲 Download Android App (.APK)",
-        apk_r_pill: "⚙️ Quick setup", apk_r_h3: "Phone recommendation",
-        apk_r_p: "So your phone doesn't close the connection when locking the screen or switching apps, follow these two steps after installing:",
-        apk_s1: "<strong style='color: var(--text);'>1. Allow notifications:</strong> grant notification permission when prompted on first launch so you receive new message alerts.",
-        apk_s2: "<strong style='color: var(--text);'>2. Disable battery restriction:</strong> exclude <em>ICeQiu 99</em> from aggressive battery saving in phone settings to keep background delivery active.",
-        apk_r_note: "<strong>Note:</strong> if your phone is briefly offline or asleep, encrypted messages are delivered automatically as soon as it reconnects.",
-        cta_pill: "✨ Ready to use · No sign-up required", cta_h2: "Try ICeQiu 99 on your browser or phone",
-        cta_p: "Create your UIN in one click, save your encrypted <code>.JSON</code> backup, and chat with real privacy.",
-        cta_web: "🌐 Open ICeQiu 99 Web App",
-        faq_h2: "Frequently Asked Questions", faq_p: "Common questions about privacy, account recovery, and everyday use.",
-        q1_s: "What happens if I clear browser data or switch phones?",
-        q1_p: "Because ICeQiu doesn't store your keys or contacts on central servers, clearing browser data without a backup means losing that UIN. Right after creating your identity, download your password-protected <strong>Export identity (.JSON)</strong> file to restore it on any device.",
-        q2_s: "Can anyone find me by searching my name or number?",
-        q2_p: "No. There is no search engine or public user directory. People can only reach you if you share your <strong>UIN</strong> number (or a 30-minute temporary invite code for a private room).",
-        q3_s: "Can any outside party read my messages?",
-        q3_p: "No. Messages and files are encrypted on your device before leaving for the internet using keys shared only with your contact. Chat history is never stored.",
-        q4_s: "Does it work if the other person's phone screen is off?",
-        q4_p: "Yes. The Android app keeps the connection active in the background and pending encrypted messages are delivered automatically as soon as the phone reconnects.",
-        foot_author: "Created by Krakatoa · Contact: <a href='mailto:krakatoa_design@protonmail.com' style='color: var(--accent); font-weight: 600;'>krakatoa_design@protonmail.com</a>",
-        foot_right: "Zero history · End-to-end encrypted · Privacy by design"
-      },
-      pt: {
-        nav_how: "Como funciona?", nav_shots: "Tour visual", nav_features: "Funções", nav_android: "App Android", nav_faq: "Perguntas",
-        btn_theme: "🌓 Tema",btn_donate: "☕ Apoiar o ICeQiu",  btn_open_app: "Abrir App", btn_close: "Fechar vista",
-        hero_pill: "🔒 Zero histórico em servidores · Novo tema ICQ Moderno",
-        hero_h1: "Converse sem deixar rastros, com o espírito dos <span>90</span> e segurança atual.",
-        hero_lead: "<strong>ICeQiu 99</strong> é um mensageiro instantâneo onde suas conversas ficam apenas na memória temporária do seu aparelho. Sem pedir telefone, sem e-mail e sem histórico salvo em servidores.",
-        cta_start: "🚀 Começar a conversar agora", cta_apk: "📲 Baixar para Android", cta_shots: "👀 Ver capturas reais",
-        badge_uin: "🆔 Identidade por UIN numérico", badge_burn: "⏱️ Mensagens auto-destrutivas", badge_lang: "🌐 6 idiomas + tradutor no chat", badge_plat: "📱 Web e App Android",
-        hero_cap: "Visual real do <strong>ICeQiu 99 v6.17</strong> com o novo tema <em>ICQ Moderno (Limpo)</em>.",
-        how_h2: "Simples para qualquer pessoa. Seguro desde o início.",
-        how_p: "Feito para usar em segundos sem conhecimento técnico, com criptografia ponta a ponta moderna.",
-        s1_h3: "Entre sem informar dados pessoais", s1_p: "Não pedimos número de celular, e-mail nem cadastro na nuvem. Ao abrir o app, seu <strong>UIN</strong> (estilo ICQ clássico) é gerado no seu próprio aparelho.",
-        s1_note: "<strong>Segurança:</strong> Chaves geradas localmente no seu dispositivo; sua identidade nunca é criada em um servidor.",
-        s2_h3: "Adicione por UIN e fale ao vivo", s2_p: "Compartilhe seu UIN com quem quiser, salve com apelido na sua <strong>Agenda UIN privada</strong> e veja na hora quem está disponível, ausente ou em não perturbe.",
-        s2_note: "<strong>Segurança:</strong> Criptografia ponta a ponta com verificação de autenticidade e impressão de segurança verificável.",
-        s3_h3: "O que você fala desaparece", s3_p: "O servidor nunca guarda mensagens nem arquivos. Escolha apagar em <strong>15 segundos, 1 minuto, 5 minutos</strong> ou ao fechar a aba, ou envie mensagens de <strong>leitura única (1x)</strong>.",
-        s3_note: "<strong>Segurança:</strong> Sem histórico de conversas e sem diretório público onde desconhecidos possam te buscar.",
-        shots_h2: "Conheça o ICeQiu 99 por dentro", shots_p: "Clique em qualquer tela para ampliar e ver o menu da flor, salas privadas, agenda e ferramentas de chat.",
-        shot1_badge: "Menu da Flor", shot1_h3: "Tudo à mão em um toque", shot1_p: "Alterne entre o novo tema <strong>ICQ Moderno (Limpo)</strong> ou skins retrô dos 90, tamanho da fonte, idioma do app, sons clássicos, PIN de bloqueio e backup de identidade.",
-        shot2_badge: "Chat Direto & Notas", shot2_h3: "Conversas separadas e atalhos", shot2_p: "Cada contato tem seu próprio fio privado. Inclui bloco <strong>📝 Notas</strong> só para você, respostas rápidas, tradutor integrado (<strong>🌐</strong>), emojis ASCII estilo mIRC (<strong>:-)</strong>) e leitura única (<strong>1x</strong>).",
-        shot3_badge: "Agenda UIN Local", shot3_h3: "Seus contatos são só seus", shot3_p: "Não há diretório público. Salve UIN e apelido no seu próprio aparelho, veja o status ao vivo (<strong>Disponível, Ausente, Não perturbe</strong>) e atualize quando quiser.",
-        shot4_badge: "Privacidade Visual", shot4_h3: "Proteção contra olhares curiosos", shot4_p: "Ao trocar de janela ou perder o foco, o ICeQiu desfoca automaticamente seu UIN e conversas. Você também pode bloquear a tela na hora com um <strong>PIN local</strong>.",
-        shot5_badge: "Salas Privadas", shot5_h3: "Grupos fechados com menções", shot5_p: "Crie salas privadas cifradas, adicione contatos da agenda, fixe um tópico temporário, grave notas de voz (<strong>🎤</strong>) e mencione membros com <strong>@apelido</strong>.",
-        shot6_badge: "Convites Efêmeros", shot6_h3: "Códigos de uso único", shot6_p: "Convidar alguém para uma sala privada gera um código que <strong>expira em 30 minutos ou após 1 entrada</strong>, evitando links permanentes vazados.",
-        feat_h2: "Tudo que o ICeQiu 99 (<code>v6.17</code>) oferece", feat_p: "Feito para conversar livremente no computador ou celular com praticidade.",
-        f1_h3: "6 Idiomas e Tradutor no Chat", f1_p: "Mude toda a interface entre <strong>Español, English, Português, Italiano, Français e Deutsch</strong>. Traduza antes de enviar ou toque em <strong>🌐</strong> em qualquer mensagem recebida.",
-        f2_h3: "Emojis ASCII Clássicos (mIRC)", f2_p: "Catálogo integrado com <strong>59 emoticons ASCII clássicos</strong> (<code>:-)</code>, <code>XD</code>, <code>\o/</code>, <code>¯\_(ツ)_/¯</code>, <code>@}-&gt;--</code>, <code>c[_]</code>) com busca e descrição.",
-        f3_h3: "Sons Clássicos + Tema Moderno", f3_p: "Mantém os sons clássicos do ICQ (com opção de silenciar) e traz o novo estilo <strong>ICQ Moderno (Limpo)</strong> além de 4 skins retrô e modo escuro.",
-        f4_h3: "Arquivos e Mídia", f4_p: "Envie fotos, vídeos, áudios ou arquivos de até 15 MB cifrados ponta a ponta. Nada salva sozinho: escolha salvar no aparelho ou baixar a conversa em <code>.TXT</code>.",
-        f5_h3: "Identidade Portátil (.JSON Cifrado)", f5_p: "Sua sessão continua ao recarregar o navegador. Exporte sua identidade e agenda em um arquivo <code>.JSON</code> protegido por senha para levar a outro aparelho ou celular.",
-        f6_h3: "Autodestruição Total da Conta", f6_p: "Quando quiser apagar tudo, o botão <strong>Autodestruir Conta</strong> revoga seu UIN, invalida convites e limpa suas chaves locais na hora.",
-        apk_h2: "ICeQiu 99 no Android", apk_p: "Leve o chat efêmero no celular com notificações e recebimento de mensagens mesmo com a tela apagada.",
-        apk_l_pill: "📱 Uso diário no celular", apk_l_h3: "O que você ganha usando o app no Android?",
-        apk_l_p: "Enquanto a versão web roda direto no navegador, o aplicativo para <strong>Android</strong> atua em segundo plano para você não perder mensagens nem downloads no celular.",
-        apk_b1: "<strong style='color: var(--text);'>🔔 Alertas na tela:</strong> receba notificações quando chegar uma mensagem cifrada sem precisar olhar o navegador o tempo todo.",
-        apk_b2: "<strong style='color: var(--text);'>📥 Salvar direto em Downloads:</strong> baixe backups <code>.JSON</code> cifrados, conversas <code>.TXT</code> ou arquivos recebidos direto na pasta <em>Downloads</em> do celular.",
-        apk_b3: "<strong style='color: var(--text);'>🔄 Sempre atualizado:</strong> melhorias de visual, idiomas, tradutor e salas aparecem sem precisar reinstalar a cada versão.",
-        apk_dl_btn: "📲 Baixar App Android (.APK)",
-        apk_r_pill: "⚙️ Configuração rápida", apk_r_h3: "Recomendação no celular",
-        apk_r_p: "Para o celular não encerrar a conexão ao bloquear a tela ou trocar de app, siga estes dois passos após instalar:",
-        apk_s1: "<strong style='color: var(--text);'>1. Permitir notificações:</strong> aceite a permissão ao abrir o app pela primeira vez para receber alertas de novas mensagens.",
-        apk_s2: "<strong style='color: var(--text);'>2. Sem restrição de bateria:</strong> remova o <em>ICeQiu 99</em> da economia agressiva de bateria nas configurações do celular para manter o recebimento ativo em segundo plano.",
-        apk_r_note: "<strong>Importante:</strong> se o celular ficar sem sinal ou em repouso por um momento, as mensagens cifradas chegam assim que reconectar.",
-        cta_pill: "✨ Pronto para usar · Sem cadastro prévio", cta_h2: "Experimente o ICeQiu 99 no navegador ou celular",
-        cta_p: "Crie seu UIN em um clique, salve seu backup cifrado <code>.JSON</code> e converse com privacidade de verdade.",
-        cta_web: "🌐 Abrir Web App ICeQiu 99",
-        faq_h2: "Perguntas Frequentes", faq_p: "Dúvidas comuns sobre privacidade, recuperação de conta e uso diário.",
-        q1_s: "O que acontece se eu limpar os dados do navegador ou trocar de celular?",
-        q1_p: "Como o ICeQiu não guarda suas chaves nem contatos em servidores centrais, limpar o navegador sem backup fará você perder esse UIN. Assim que criar sua identidade, baixe seu arquivo <strong>Exportar identidade (.JSON)</strong> com senha para restaurar em qualquer aparelho.",
-        q2_s: "Alguém pode me achar buscando meu nome ou número?",
-        q2_p: "Não. Não existe busca nem diretório público de usuários. Só falam com você quem receber seu <strong>UIN</strong> (ou um código de convite temporário de 30 minutos para uma sala privada).",
-        q3_s: "Alguém de fora pode ler minhas mensagens?",
-        q3_p: "Não. Mensagens e arquivos são cifrados no seu aparelho antes de saírem para a internet com chaves exclusivas entre você e seu contato. Nenhum histórico é guardado.",
-        q4_s: "Funciona se a outra pessoa estiver com a tela do celular apagada?",
-        q4_p: "Sim. O app Android mantém a conexão ativa em segundo plano e as mensagens cifradas pendentes são entregues assim que o celular volta a conectar.",
-        foot_author: "Criado por Krakatoa · Contato: <a href='mailto:krakatoa_design@protonmail.com' style='color: var(--accent); font-weight: 600;'>krakatoa_design@protonmail.com</a>",
-        foot_right: "Zero histórico · Cifrado ponta a ponta · Privacidade por design"
-      },
-      it: {
-        nav_how: "Come funziona?", nav_shots: "Tour visivo", nav_features: "Funzioni", nav_android: "App Android", nav_faq: "Domande",
-        btn_theme: "🌓 Tema", btn_donate: "☕ Sostieni ICeQiu", btn_open_app: "Apri App", btn_close: "Chiudi vista",
-        hero_pill: "🔒 Zero cronologia sui server · Nuovo tema ICQ Moderno",
-        hero_h1: "Chatta senza lasciare tracce, con lo spirito degli <span>anni '90</span> e sicurezza attuale.",
-        hero_lead: "<strong>ICeQiu 99</strong> è un messenger istantaneo dove le chat restano solo nella memoria temporanea del tuo dispositivo. Niente numero di telefono, niente email e niente cronologia salvata.",
-        cta_start: "🚀 Inizia a chattare ora", cta_apk: "📲 Scarica per Android", cta_shots: "👀 Vedi schermate",
-        badge_uin: "🆔 Identità UIN numerica", badge_burn: "⏱️ Auto-eliminazione", badge_lang: "🌐 6 lingue + traduttore in chat", badge_plat: "📱 Web e App Android",
-        hero_cap: "Anteprima reale di <strong>ICeQiu 99 v6.17</strong> con il nuovo tema <em>ICQ Moderno (Pulito)</em>.",
-        how_h2: "Semplice per tutti. Sicuro fin dall'inizio.",
-        how_p: "Pensato per iniziare subito senza competenze tecniche, con cifratura end-to-end moderna.",
-        s1_h3: "Entra senza dati personali", s1_p: "Non chiediamo telefono, email o registrazione cloud. All'avvio viene creato il tuo numero <strong>UIN</strong> (stile ICQ classico) direttamente sul tuo dispositivo.",
-        s1_note: "<strong>Sicurezza:</strong> Chiavi generate in locale sul tuo dispositivo; l'identità non nasce su un server.",
-        s2_h3: "Aggiungi tramite UIN e chatta dal vivo", s2_p: "Condividi il tuo UIN con chi vuoi, salvalo con un nome nella tua <strong>Rubrica UIN privata</strong> e vedi subito chi è disponibile, assente o non disturbare.",
-        s2_note: "<strong>Sicurezza:</strong> Cifratura end-to-end con verifica dell'autenticità e impronta di sicurezza verificabile.",
-        s3_h3: "Quello che scrivi scompare", s3_p: "I messaggi e i file non vengono mai salvati sui server. Puoi impostare l'eliminazione dopo <strong>15 secondi, 1 minuto, 5 minuti</strong> o alla chiusura, oppure usare <strong>lettura singola (1x)</strong>.",
-        s3_note: "<strong>Sicurezza:</strong> Nessuna cronologia salvata e nessun elenco pubblico dove sconosciuti possano cercarti.",
-        shots_h2: "Scopri ICeQiu 99 dall'interno", shots_p: "Clicca su una schermata per ingrandirla ed esplorare menu a fiore, stanze private, rubrica e strumenti di chat.",
-        shot1_badge: "Menu del Fiore", shot1_h3: "Tutto a portata di tocco", shot1_p: "Scegli tra il nuovo tema <strong>ICQ Moderno (Pulito)</strong> o i temi retrò anni '90, dimensione carattere, lingua dell'app, suoni classici, PIN di blocco e backup identità.",
-        shot2_badge: "Chat Diretta & Note", shot2_h3: "Conversazioni separate e scorciatoie", shot2_p: "Ogni contatto ha il suo thread privato. Include blocco <strong>📝 Note</strong> personale, risposte rapide, traduttore integrato (<strong>🌐</strong>), emoji ASCII stile mIRC (<strong>:-)</strong>) e lettura singola (<strong>1x</strong>).",
-        shot3_badge: "Rubrica UIN Locale", shot3_h3: "I tuoi contatti restano tuoi", shot3_p: "Non c'è nessun elenco pubblico. Salvi UIN e nome sul tuo dispositivo, vedi lo stato in tempo reale (<strong>Disponibile, Assente, Non disturbare</strong>) e controlli la connessione al volo.",
-        shot4_badge: "Privacy Visiva", shot4_h3: "Scudo contro sguardi indiscreti", shot4_p: "Quando la finestra perde il focus o qualcuno si avvicina, ICeQiu sfoca automaticamente UIN e chat. Puoi anche bloccare lo schermo subito con un <strong>PIN locale</strong>.",
-        shot5_badge: "Stanze Private", shot5_h3: "Gruppi chiusi con menzioni", shot5_p: "Crea stanze private cifrate, aggiungi contatti dalla rubrica, fissa un tema temporaneo, invia note vocali (<strong>🎤</strong>) e menziona i membri con <strong>@nome</strong>.",
-        shot6_badge: "Inviti Effimeri", shot6_h3: "Codici monouso a tempo", shot6_p: "Invitare qualcuno a una stanza privata genera un codice che <strong>scade dopo 30 minuti o 1 ingresso</strong>, evitando link permanenti condivisi altrove.",
-        feat_h2: "Tutto ciò che include ICeQiu 99 (<code>v6.17</code>)", feat_p: "Creato per chattare liberamente da computer o cellulare senza complicazioni.",
-        f1_h3: "6 Lingue e Traduttore in Chat", f1_p: "Cambia tutta l'interfaccia tra <strong>Español, English, Português, Italiano, Français e Deutsch</strong>. Traduci prima di inviare o tocca <strong>🌐</strong> su qualsiasi messaggio ricevuto.",
-        f2_h3: "Emoji ASCII Classiche (mIRC)", f2_p: "Catalogo integrato con <strong>59 emoticon ASCII classiche</strong> (<code>:-)</code>, <code>XD</code>, <code>\o/</code>, <code>¯\_(ツ)_/¯</code>, <code>@}-&gt;--</code>, <code>c[_]</code>) con ricerca e descrizione.",
-        f3_h3: "Suoni Classici + Tema Moderno", f3_p: "Mantiene i suoni classici ICQ (disattivabili in un clic) e aggiunge il nuovo stile <strong>ICQ Moderno (Pulito)</strong> con 4 temi retrò e modalità scura.",
-        f4_h3: "File e Multimedia", f4_p: "Invia foto, video, audio o file fino a 15 MB cifrati end-to-end. Nulla viene salvato automaticamente: scegli tu se salvare sul dispositivo o scaricare la chat in <code>.TXT</code>.",
-        f5_h3: "Identità Portatile (.JSON Cifrato)", f5_p: "La sessione resta attiva ricaricando il browser. Esporta identità e rubrica in un file <code>.JSON</code> protetto da password per portarli su un altro dispositivo o cellulare.",
-        f6_h3: "Autodistruzione Totale Account", f6_p: "Quando vuoi azzerare tutto, <strong>Autodistruggi Account</strong> revoca il tuo UIN, invalida gli inviti e cancella subito le chiavi locali.",
-        apk_h2: "ICeQiu 99 su Android", apk_p: "Porta la chat effimera sul cellulare con notifiche e ricezione messaggi anche a schermo spento.",
-        apk_l_pill: "📱 Uso quotidiano sul cellulare", apk_l_h3: "Cosa ottieni con l'app Android?",
-        apk_l_p: "Mentre la versione web gira nel browser, l'app per <strong>Android</strong> resta attiva in background così non perdi messaggi né download sul cellulare.",
-        apk_b1: "<strong style='color: var(--text);'>🔔 Avvisi sullo schermo:</strong> ricevi notifiche all'arrivo di un messaggio cifrato senza tenere aperto il browser.",
-        apk_b2: "<strong style='color: var(--text);'>📥 Salvataggio diretto in Download:</strong> scarica backup <code>.JSON</code> cifrati, chat <code>.TXT</code> o file ricevuti direttamente nella cartella <em>Download</em> del cellulare.",
-        apk_b3: "<strong style='color: var(--text);'>🔄 Sempre aggiornata:</strong> miglioramenti di grafica, lingue, traduttore e stanze arrivano senza dover reinstallare ogni versione.",
-        apk_dl_btn: "📲 Scarica App Android (.APK)",
-        apk_r_pill: "⚙️ Configurazione rapida", apk_r_h3: "Raccomandazione sul cellulare",
-        apk_r_p: "Affinché il cellulare non chiuda la connessione bloccando lo schermo o cambiando app, segui questi due passaggi dopo l'installazione:",
-        apk_s1: "<strong style='color: var(--text);'>1. Consenti notifiche:</strong> accetta il permesso al primo avvio per ricevere gli avvisi dei nuovi messaggi.",
-        apk_s2: "<strong style='color: var(--text);'>2. Nessuna restrizione batteria:</strong> escludi <em>ICeQiu 99</em> dal risparmio energetico aggressivo nelle impostazioni del cellulare per mantenere attiva la ricezione in background.",
-        apk_r_note: "<strong>Importante:</strong> se il cellulare è temporaneamente senza rete o in standby, i messaggi cifrati vengono recapitati appena torna online.",
-        cta_pill: "✨ Pronto all'uso · Nessuna registrazione", cta_h2: "Prova ICeQiu 99 su browser o cellulare",
-        cta_p: "Crea il tuo UIN in un clic, salva il backup cifrato <code>.JSON</code> e chatta con vera privacy.",
-        cta_web: "🌐 Apri Web App ICeQiu 99",
-        faq_h2: "Domande Frequenti", faq_p: "Dubbi comuni su privacy, recupero account e utilizzo.",
-        q1_s: "Cosa succede se cancello i dati del browser o cambio cellulare?",
-        q1_p: "Poiché ICeQiu non salva chiavi o contatti su server centrali, pulire il browser senza backup comporta la perdita di quel UIN. Appena crei l'identità, scarica il file <strong>Esporta identità (.JSON)</strong> con password per ripristinarla su qualsiasi dispositivo.",
-        q2_s: "Qualcuno può trovarmi cercando il mio nome o numero?",
-        q2_p: "No. Non esiste alcun motore di ricerca o elenco pubblico. Può scriverti solo chi riceve il tuo <strong>UIN</strong> (o un codice invito temporaneo di 30 minuti per una stanza privata).",
-        q3_s: "Qualcuno esterno può leggere i miei messaggi?",
-        q3_p: "No. Messaggi e file vengono cifrati sul tuo dispositivo prima di uscire su internet con chiavi condivise solo con il tuo contatto. Nessuna cronologia viene salvata.",
-        q4_s: "Funziona se l'altra persona ha lo schermo del cellulare spento?",
-        q4_p: "Sì. L'app Android mantiene la connessione attiva in background e i messaggi cifrati in attesa vengono consegnati non appena il cellulare torna connesso.",
-        foot_author: "Creato da Krakatoa · Contatto: <a href='mailto:krakatoa_design@protonmail.com' style='color: var(--accent); font-weight: 600;'>krakatoa_design@protonmail.com</a>",
-        foot_right: "Zero cronologia · Cifrato end-to-end · Privacy by design"
-      },
-      fr: {
-        nav_how: "Comment ça marche ?", nav_shots: "Aperçu visuel", nav_features: "Fonctionnalités", nav_android: "App Android", nav_faq: "FAQ",
-        btn_theme: "🌓 Thème", btn_donate: "☕ Soutenir ICeQiu", btn_open_app: "Ouvrir l'App", btn_close: "Fermer",
-        hero_pill: "🔒 Zéro historique serveur · Nouveau thème ICQ Moderne",
-        hero_h1: "Discutez sans laisser de trace, avec l'esprit des <span>années 90</span> et la sécurité d'aujourd'hui.",
-        hero_lead: "<strong>ICeQiu 99</strong> est une messagerie instantanée où vos échanges restent dans la mémoire temporaire de votre appareil. Sans numéro de téléphone, sans e-mail et sans historique enregistré.",
-        cta_start: "🚀 Commencer maintenant", cta_apk: "📲 Télécharger pour Android", cta_shots: "👀 Voir les captures",
-        badge_uin: "🆔 Identité UIN numérique", badge_burn: "⏱️ Auto-suppression", badge_lang: "🌐 6 langues + traducteur chat", badge_plat: "📱 Web et App Android",
-        hero_cap: "Aperçu réel d'<strong>ICeQiu 99 v6.17</strong> avec le nouveau thème <em>ICQ Moderne (Épuré)</em>.",
-        how_h2: "Simple pour tous. Sûr dès la conception.",
-        how_p: "Conçu pour démarrer en quelques secondes sans compétence technique, avec un chiffrement de bout en bout moderne.",
-        s1_h3: "Entrez sans donner vos infos", s1_p: "Pas de numéro de téléphone, d'e-mail ni d'inscription cloud. Votre numéro <strong>UIN</strong> (style ICQ classique) est généré directement sur votre appareil.",
-        s1_note: "<strong>Sécurité :</strong> Clés générées localement sur votre appareil ; votre identité n'est jamais créée sur un serveur.",
-        s2_h3: "Ajoutez par UIN et discutez en direct", s2_p: "Partagez votre UIN à qui vous voulez, enregistrez un pseudo dans vos <strong>Contacts UIN privés</strong> et voyez qui est disponible, absent ou ne pas déranger.",
-        s2_note: "<strong>Sécurité :</strong> Chiffrement de bout en bout avec vérification d'authenticité et empreinte vérifiable.",
-        s3_h3: "Ce que vous dites disparaît", s3_p: "Les messages et fichiers ne sont jamais stockés sur serveur. Choisissez l'effacement après <strong>15 secondes, 1 minute, 5 minutes</strong> ou à la fermeture, ou envoyez en <strong>vue unique (1x)</strong>.",
-        s3_note: "<strong>Sécurité :</strong> Aucun historique conservé et aucun annuaire public pour vous rechercher.",
-        shots_h2: "Découvrez ICeQiu 99 de l'intérieur", shots_p: "Cliquez sur une capture pour l'agrandir et explorer le menu fleur, les salons privés, les contacts et les outils.",
-        shot1_badge: "Menu Fleur", shot1_h3: "Tout sous la main en un clic", shot1_p: "Passez du nouveau thème <strong>ICQ Moderne (Épuré)</strong> aux skins rétro des années 90, réglez la taille du texte, la langue, les sons classiques, le code PIN et la sauvegarde.",
-        shot2_badge: "Chat Direct & Notes", shot2_h3: "Fils séparés et raccourcis", shot2_p: "Chaque contact a son propre fil privé. Inclut un bloc <strong>📝 Notes</strong> personnel, réponses rapides, traducteur intégré (<strong>🌐</strong>), émojis ASCII mIRC (<strong>:-)</strong>) et vue unique (<strong>1x</strong>).",
-        shot3_badge: "Contacts UIN Locaux", shot3_h3: "Vos contacts restent à vous", shot3_p: "Aucun annuaire public. Enregistrez UIN et pseudo sur votre appareil, voyez la présence en direct (<strong>Disponible, Absent, Ne pas déranger</strong>) et vérifiez la connexion.",
-        shot4_badge: "Confidentialité Visuelle", shot4_h3: "Bouclier contre les regards indiscrets", shot4_p: "Si la fenêtre perd le focus ou qu'on s'approche, ICeQiu floute automatiquement votre UIN et vos chats. Vous pouvez aussi verrouiller avec un <strong>PIN local</strong>.",
-        shot5_badge: "Salons Privés", shot5_h3: "Groupes fermés avec mentions", shot5_p: "Créez des salons privés chiffrés, ajoutez des contacts, épinglez un sujet temporaire, envoyez des notes vocales (<strong>🎤</strong>) et mentionnez avec <strong>@pseudo</strong>.",
-        shot6_badge: "Invitations Éphémères", shot6_h3: "Codes à usage unique", shot6_p: "Inviter quelqu'un dans un salon privé génère un code qui <strong>expire au bout de 30 minutes ou après 1 entrée</strong>, évitant les liens permanents.",
-        feat_h2: "Tout ce qu'offre ICeQiu 99 (<code>v6.17</code>)", feat_p: "Pensé pour discuter librement sur ordinateur ou mobile en toute simplicité.",
-        f1_h3: "6 Langues et Traducteur Intégré", f1_p: "Basculez l'interface entre <strong>Español, English, Português, Italiano, Français et Deutsch</strong>. Traduisez avant envoi ou cliquez sur <strong>🌐</strong> sur un message reçu.",
-        f2_h3: "Émojis ASCII Classiques (mIRC)", f2_p: "Catalogue intégré de <strong>59 émoticônes ASCII classiques</strong> (<code>:-)</code>, <code>XD</code>, <code>\o/</code>, <code>¯\_(ツ)_/¯</code>, <code>@}-&gt;--</code>, <code>c[_]</code>) avec recherche et description.",
-        f3_h3: "Sons Classiques + Thème Moderne", f3_p: "Conserve les sons classiques ICQ (coupables en un clic) et ajoute le nouveau style <strong>ICQ Moderne (Épuré)</strong> avec 4 skins rétro et mode sombre.",
-        f4_h3: "Fichiers et Médias", f4_p: "Envoyez photos, vidéos, audios ou fichiers jusqu'à 15 Mo chiffrés de bout en bout. Rien ne s'enregistre seul : choisissez d'enregistrer ou d'exporter en <code>.TXT</code>.",
-        f5_h3: "Identité Portable (.JSON Chiffré)", f5_p: "Votre session survit au rechargement du navigateur. Exportez identité et contacts dans un fichier <code>.JSON</code> protégé par mot de passe pour un autre appareil ou mobile.",
-        f6_h3: "Autodestruction Complète du Compte", f6_p: "Pour tout effacer d'un coup, <strong>Autodétruire le Compte</strong> révoque votre UIN, annule les invitations et purge vos clés locales immédiatement.",
-        apk_h2: "ICeQiu 99 sur Android", apk_p: "Emportez le chat éphémère sur votre mobile avec notifications et réception même écran éteint.",
-        apk_l_pill: "📱 Usage quotidien sur mobile", apk_l_h3: "Les atouts de l'application Android",
-        apk_l_p: "Alors que la version web tourne dans le navigateur, l'application <strong>Android</strong> agit en arrière-plan pour ne rater ni message ni téléchargement sur le mobile.",
-        apk_b1: "<strong style='color: var(--text);'>🔔 Alertes à l'écran :</strong> recevez des notifications dès qu'un message chiffré arrive sans garder le navigateur ouvert.",
-        apk_b2: "<strong style='color: var(--text);'>📥 Enregistrement direct dans Téléchargements :</strong> sauvegardez vos exports <code>.JSON</code> chiffrés, chats <code>.TXT</code> ou fichiers reçus directement dans <em>Téléchargements</em> sur le mobile.",
-        apk_b3: "<strong style='color: var(--text);'>🔄 Toujours à jour :</strong> les améliorations d'interface, langues, traducteur et salons s'appliquent sans réinstaller à chaque version.",
-        apk_dl_btn: "📲 Télécharger l'App Android (.APK)",
-        apk_r_pill: "⚙️ Réglage rapide", apk_r_h3: "Recommandation sur le mobile",
-        apk_r_p: "Pour que le mobile ne coupe pas la connexion au verrouillage ou au changement d'appli, suivez ces deux étapes après installation :",
-        apk_s1: "<strong style='color: var(--text);'>1. Autoriser les notifications :</strong> acceptez l'autorisation au premier lancement pour recevoir les alertes de nouveaux messages.",
-        apk_s2: "<strong style='color: var(--text);'>2. Sans restriction de batterie :</strong> excluez <em>ICeQiu 99</em> de l'économie d'énergie agressive dans les paramètres du mobile pour garder la réception active en arrière-plan.",
-        apk_r_note: "<strong>Important :</strong> si votre mobile est brièvement hors réseau ou en veille, les messages chiffrés arrivent dès la reconnexion.",
-        cta_pill: "✨ Prêt à l'emploi · Sans inscription", cta_h2: "Essayez ICeQiu 99 sur navigateur ou mobile",
-        cta_p: "Créez votre UIN en un clic, gardez votre sauvegarde chiffrée <code>.JSON</code> et discutez en toute confidentialité.",
-        cta_web: "🌐 Ouvrir la Web App ICeQiu 99",
-        faq_h2: "Questions Fréquentes", faq_p: "Réponses courantes sur la confidentialité, la sauvegarde et l'usage quotidien.",
-        q1_s: "Que se passe-t-il si j'efface les données du navigateur ou change de mobile ?",
-        q1_p: "Comme ICeQiu n'enregistre ni vos clés ni vos contacts sur des serveurs centraux, vider le navigateur sans sauvegarde fait perdre ce UIN. Dès la création de votre identité, téléchargez votre fichier <strong>Exporter l'identité (.JSON)</strong> avec mot de passe pour le restaurer ailleurs.",
-        q2_s: "Quelqu'un peut-il me trouver en cherchant mon nom ou mon numéro ?",
-        q2_p: "Non. Il n'y a ni moteur de recherche ni annuaire public. Seules les personnes à qui vous donnez votre <strong>UIN</strong> (ou un code d'invitation temporaire de 30 minutes pour un salon privé) peuvent vous écrire.",
-        q3_s: "Un tiers peut-il lire mes messages ?",
-        q3_p: "Non. Les messages et fichiers sont chiffrés sur votre appareil avant de partir sur internet avec des clés partagées uniquement avec votre contact. Aucun historique n'est conservé.",
-        q4_s: "Cela fonctionne-t-il si l'écran du mobile de l'autre personne est éteint ?",
-        q4_p: "Oui. L'application Android maintient la connexion active en arrière-plan et les messages chiffrés en attente sont remis dès que le mobile se reconnecte.",
-        foot_author: "Créé par Krakatoa · Contact : <a href='mailto:krakatoa_design@protonmail.com' style='color: var(--accent); font-weight: 600;'>krakatoa_design@protonmail.com</a>",
-        foot_right: "Zéro historique · Chiffré de bout en bout · Confidentialité native"
-      },
-      de: {
-        nav_how: "So funktioniert's", nav_shots: "Bildergalerie", nav_features: "Funktionen", nav_android: "Android-App", nav_faq: "Fragen",
-        btn_theme: "🌓 Design", btn_donate: "☕ ICeQiu unterstützen", btn_open_app: "App öffnen", btn_close: "Ansicht schließen",
-        hero_pill: "🔒 Kein Serververlauf · Neues Modernes ICQ-Design",
-        hero_h1: "Spurlos chatten – mit <span>90er</span>-Flair und moderner Sicherheit.",
-        hero_lead: "<strong>ICeQiu 99</strong> ist ein Messenger, bei dem Chats nur im temporären Speicher deines Geräts bleiben. Keine Telefonnummer, keine E-Mail und kein gespeicherter Chatverlauf.",
-        cta_start: "🚀 Jetzt chatten", cta_apk: "📲 Für Android herunterladen", cta_shots: "👀 Screenshots ansehen",
-        badge_uin: "🆔 Numerische UIN-ID", badge_burn: "⏱️ Auto-Löschen", badge_lang: "🌐 6 Sprachen + Chat-Übersetzer", badge_plat: "📱 Web & Android-App",
-        hero_cap: "Echte Ansicht von <strong>ICeQiu 99 v6.17</strong> im neuen Design <em>Modernes ICQ (Klar)</em>.",
-        how_h2: "Einfach für alle. Sicher von Grund auf.",
-        how_p: "In Sekunden ohne Vorkenntnisse startklar und durch moderne Ende-zu-Ende-Verschlüsselung geschützt.",
-        s1_h3: "Ohne persönliche Daten starten", s1_p: "Keine Handynummer, keine E-Mail und keine Cloud-Registrierung. Beim Öffnen wird direkt auf deinem Gerät deine eigene <strong>UIN</strong> (wie im klassischen ICQ) erzeugt.",
-        s1_note: "<strong>Sicherheit:</strong> Schlüssel werden lokal auf deinem Gerät erzeugt; deine Identität entsteht nicht auf einem Server.",
-        s2_h3: "Per UIN merken & live chatten", s2_p: "Teile deine UIN mit gewünschten Kontakten, speichere sie mit Alias in deiner privaten <strong>UIN-Kontaktliste</strong> und sieh sofort, ob jemand verfügbar, abwesend oder nicht stören ist.",
-        s2_note: "<strong>Sicherheit:</strong> Ende-zu-Ende-Verschlüsselung mit Absenderprüfung und überprüfbarem Sicherheitscode.",
-        s3_h3: "Was du schreibst, verschwindet", s3_p: "Nachrichten und Dateien werden nie auf Servern gespeichert. Wähle automatisches Löschen nach <strong>15 Sek., 1 Min., 5 Min.</strong> oder beim Schließen sowie <strong>Einmalansicht (1x)</strong>.",
-        s3_note: "<strong>Sicherheit:</strong> Kein Chatverlauf und kein öffentliches Verzeichnis, in dem Fremde nach dir suchen können.",
-        shots_h2: "ICeQiu 99 von innen entdecken", shots_p: "Klicke auf ein Bild zum Vergrößern und entdecke Blumenmenü, private Räume, Kontakte und Chat-Werkzeuge.",
-        shot1_badge: "Blumenmenü", shot1_h3: "Alles mit einem Klick griffbereit", shot1_p: "Wechsle zwischen dem neuen Design <strong>Modernes ICQ (Klar)</strong> und 90er-Retro-Skins, Schriftgröße, Sprache, klassischen Tönen, Sperr-PIN und Identitäts-Backup.",
-        shot2_badge: "Direktchat & Notizen", shot2_h3: "Getrennte Verläufe & Kürzel", shot2_p: "Jeder Kontakt hat seinen eigenen Chatverlauf. Mit persönlichem <strong>📝 Notizblock</strong>, Schnellantworten, Übersetzer (<strong>🌐</strong>), mIRC-ASCII-Emojis (<strong>:-)</strong>) und Einmalansicht (<strong>1x</strong>).",
-        shot3_badge: "Lokale UIN-Kontakte", shot3_h3: "Deine Kontakte gehören nur dir", shot3_p: "Kein öffentliches Verzeichnis. Speichere UIN und Alias lokal, sieh den Live-Status (<strong>Verfügbar, Abwesend, Nicht stören</strong>) und prüfe die Verbindung jederzeit.",
-        shot4_badge: "Sichtschutz", shot4_h3: "Schutz vor neugierigen Blicken", shot4_p: "Verliert das Fenster den Fokus oder kommt jemand näher, macht ICeQiu UIN und Chats automatisch unkenntlich. Zusätzlich schützt ein lokaler <strong>PIN</strong>.",
-        shot5_badge: "Private Räume", shot5_h3: "Geschlossene Gruppen mit @-Erwähnungen", shot5_p: "Erstelle verschlüsselte Gruppenräume, füge Kontakte hinzu, setze ein temporäres Thema, sende Sprachnotizen (<strong>🎤</strong>) und erwähne Personen mit <strong>@Alias</strong>.",
-        shot6_badge: "Einmal-Einladungen", shot6_h3: "Einmalcodes mit Ablaufzeit", shot6_p: "Für private Räume entsteht ein Code, der <strong>nach 30 Minuten oder 1 Beitritt verfällt</strong> – so bleiben Links nicht dauerhaft im Umlauf.",
-        feat_h2: "Alles in ICeQiu 99 (<code>v6.17</code>)", feat_p: "Gemacht für unkompliziertes Chatten am Computer oder Handy.",
-        f1_h3: "6 Sprachen & Chat-Übersetzer", f1_p: "Stelle die Oberfläche auf <strong>Español, English, Português, Italiano, Français und Deutsch</strong> um. Übersetze vor dem Senden oder tippe <strong>🌐</strong> an jeder empfangenen Nachricht.",
-        f2_h3: "Klassische ASCII-Emojis (mIRC)", f2_p: "Integrierter Katalog mit <strong>59 klassischen ASCII-Emoticons</strong> (<code>:-)</code>, <code>XD</code>, <code>\o/</code>, <code>¯\_(ツ)_/¯</code>, <code>@}-&gt;--</code>, <code>c[_]</code>) inklusive Suche und Erklärung.",
-        f3_h3: "Klassische Töne + Modernes Design", f3_p: "Behält klassische ICQ-Töne (mit Stummschaltung auf Klick) und ergänzt das neue Design <strong>Modernes ICQ (Klar)</strong> samt 4 Retro-Skins und Dunkelmodus.",
-        f4_h3: "Dateien & Medien", f4_p: "Sende Fotos, Videos, Audio oder Dateien bis 15 MB Ende-zu-Ende-verschlüsselt. Nichts speichert sich automatisch: lade Dateien aufs Handy oder exportiere den Chat als <code>.TXT</code>.",
-        f5_h3: "Portable Identität (.JSON)", f5_p: "Deine Sitzung bleibt beim Neuladen erhalten. Exportiere Identität und Kontakte passwortgeschützt als <code>.JSON</code> für ein anderes Gerät oder Handy.",
-        f6_h3: "Konto komplett selbstzerstören", f6_p: "Wenn du alles beenden willst, widerruft <strong>Konto selbstzerstören</strong> deine UIN, macht Einladungen ungültig und löscht lokale Schlüssel sofort.",
-        apk_h2: "ICeQiu 99 auf Android", apk_p: "Nimm den temporären Chat aufs Handy mit – inklusive Benachrichtigungen und Empfang bei ausgeschaltetem Display.",
-        apk_l_pill: "📱 Alltag auf dem Handy", apk_l_h3: "Welche Vorteile bietet die Android-App?",
-        apk_l_p: "Während die Webversion im Browser läuft, arbeitet die <strong>Android</strong>-App im Hintergrund, damit dir auf dem Handy keine Nachrichten oder Downloads entgehen.",
-        apk_b1: "<strong style='color: var(--text);'>🔔 Hinweise auf dem Display:</strong> erhalte Benachrichtigungen bei neuen verschlüsselten Nachrichten, ohne den Browser offen zu halten.",
-        apk_b2: "<strong style='color: var(--text);'>📥 Direkt in Downloads speichern:</strong> speichere verschlüsselte <code>.JSON</code>-Backups, <code>.TXT</code>-Chats oder empfangene Dateien direkt im <em>Downloads</em>-Ordner des Handys.",
-        apk_b3: "<strong style='color: var(--text);'>🔄 Immer aktuell:</strong> Verbesserungen bei Design, Sprachen, Übersetzer und Räumen greifen ohne ständige Neuinstallation.",
-        apk_dl_btn: "📲 Android-App herunterladen (.APK)",
-        apk_r_pill: "⚙️ Schnelle Einrichtung", apk_r_h3: "Empfehlung auf dem Handy",
-        apk_r_p: "Damit das Handy die Verbindung beim Sperren des Displays oder App-Wechsel nicht trennt, befolge nach der Installation diese zwei Schritte:",
-        apk_s1: "<strong style='color: var(--text);'>1. Benachrichtigungen erlauben:</strong> erlaube beim ersten Start Benachrichtigungen, um Hinweise auf neue Nachrichten zu erhalten.",
-        apk_s2: "<strong style='color: var(--text);'>2. Keine Akku-Einschränkung:</strong> nimm <em>ICeQiu 99</em> in den Handy-Einstellungen von aggressivem Energiesparen aus, damit der Empfang im Hintergrund aktiv bleibt.",
-        apk_r_note: "<strong>Hinweis:</strong> ist dein Handy kurz ohne Empfang oder im Standby, werden verschlüsselte Nachrichten zugestellt, sobald wieder Verbindung besteht.",
-        cta_pill: "✨ Sofort startklar · Keine Registrierung", cta_h2: "Teste ICeQiu 99 im Browser oder auf dem Handy",
-        cta_p: "Erstelle mit einem Klick deine UIN, sichere dein verschlüsseltes <code>.JSON</code>-Backup und chatte mit echter Privatsphäre.",
-        cta_web: "🌐 ICeQiu 99 Web-App öffnen",
-        faq_h2: "Häufig gestellte Fragen", faq_p: "Wichtige Antworten zu Datenschutz, Wiederherstellung und Nutzung.",
-        q1_s: "Was passiert, wenn ich Browserdaten lösche oder das Handy wechsle?",
-        q1_p: "Da ICeQiu Schlüssel und Kontakte nicht auf zentralen Servern speichert, geht die UIN ohne Backup beim Löschen der Browserdaten verloren. Lade direkt nach dem Erstellen dein passwortgeschütztes <strong>Identität exportieren (.JSON)</strong>-Backup herunter.",
-        q2_s: "Kann mich jemand über Namen oder Nummer finden?",
-        q2_p: "Nein. Es gibt weder Suchfunktion noch öffentliches Nutzerverzeichnis. Nur wer deine <strong>UIN</strong> (oder einen 30-Minuten-Einladungscode für einen privaten Raum) bekommt, kann dir schreiben.",
-        q3_s: "Können Dritte meine Nachrichten mitlesen?",
-        q3_p: "Nein. Nachrichten und Dateien werden auf deinem Gerät verschlüsselt, bevor sie das Internet erreichen – mit Schlüsseln, die nur du und dein Kontakt haben. Ein Verlauf wird nicht gespeichert.",
-        q4_s: "Funktioniert es, wenn das Display des anderen Handys aus ist?",
-        q4_p: "Ja. Die Android-App hält die Verbindung im Hintergrund aktiv und ausstehende verschlüsselte Nachrichten werden zugestellt, sobald das Handy wieder online ist.",
-        foot_author: "Erstellt von Krakatoa · Kontakt: <a href='mailto:krakatoa_design@protonmail.com' style='color: var(--accent); font-weight: 600;'>krakatoa_design@protonmail.com</a>",
-        foot_right: "Kein Verlauf · Ende-zu-Ende-verschlüsselt · Datenschutz von Anfang an"
-      }
-    };
-
-    const langSel = document.getElementById("web-lang-select");
-    function applyWebLang(code) {
-      const lang = WEB_I18N[code] ? code : "es";
-      document.documentElement.lang = lang;
-      localStorage.setItem("ICEQIU_WEB_LANG", lang);
-      if (langSel) langSel.value = lang;
-      const dict = WEB_I18N[lang];
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const k = el.getAttribute("data-i18n");
-        if (dict[k]) el.textContent = dict[k];
-      });
-      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-        const k = el.getAttribute("data-i18n-html");
-        if (dict[k]) el.innerHTML = dict[k];
-      });
-    }
-
-    const savedWebLang = localStorage.getItem("ICEQIU_WEB_LANG") || "es";
-    applyWebLang(savedWebLang);
-    if (langSel) {
-      langSel.onchange = (e) => applyWebLang(e.target.value);
-    }
-
-    // Toggle modo oscuro / claro
-    const themeBtn = document.getElementById("theme-toggle");
-    if (localStorage.getItem("ICEQIU_LANDING_DARK") === "1") {
-      document.body.classList.add("dark");
-    }
-    themeBtn.addEventListener("click", () => {
-      const isDark = document.body.classList.toggle("dark");
-      localStorage.setItem("ICEQIU_LANDING_DARK", isDark ? "1" : "0");
-    });
-
-    // Lightbox
     const lb = document.getElementById("lightbox");
     const lbImg = document.getElementById("lightbox-img");
     const lbCap = document.getElementById("lightbox-caption");
-
     document.querySelectorAll(".shot-img-wrap").forEach((el) => {
       el.addEventListener("click", () => {
         lbImg.src = el.getAttribute("data-full");
@@ -971,14 +600,8 @@
         lb.classList.add("open");
       });
     });
-
-    document.getElementById("lightbox-close").addEventListener("click", () => {
-      lb.classList.remove("open");
-    });
-
-    lb.addEventListener("click", (e) => {
-      if (e.target === lb) lb.classList.remove("open");
-    });
+    document.getElementById("lightbox-close").addEventListener("click", () => lb.classList.remove("open"));
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
   </script>
 </body>
 </html>
